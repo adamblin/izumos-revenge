@@ -1,0 +1,9 @@
+// Act 2 entry point = day 2. Act 1 ends with "jump act2_start".
+// start_act shows the "Act II · Day 2" title card and updates the day badge.
+act2_start:
+  start_act 2
+  set_screen default
+  // PLACEHOLDER: replace with the real opening of day 2
+  "The second day begins. (Act 2 not written yet.)"
+  open_map
+  // When the act is written, end it with: jump act3_start

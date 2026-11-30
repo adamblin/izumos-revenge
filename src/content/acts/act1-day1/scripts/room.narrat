@@ -1,0 +1,56 @@
+// Free exploration of the room. Every hotspot label ends without a jump,
+// which hands control back to the player so they can click something else.
+
+act1_room_enter:
+  if (visited? act1_room):
+    talk izumo idle "Back in this room again."
+  else:
+    talk izumo idle "I should look around. Maybe there's a way out."
+  mark_visited act1_room
+
+act1_hotspot_desk:
+  if (puzzle_solved? act1_desk_lock):
+    talk izumo idle "The drawer is empty now."
+  else:
+    "The drawer is locked. Three wheels with kanji turn on its lock."
+    // solve_puzzle gives the reward (the key) by itself when it's solved
+    if (solve_puzzle act1_desk_lock):
+      "Click. Inside the drawer there is a rusty key."
+      complete_objective act1_escape find_key
+    else:
+      talk izumo idle "Maybe there's a clue somewhere in this room."
+
+act1_hotspot_door:
+  if (has_item? act1_rusty_key 1):
+    if (solve_puzzle act1_door_lock):
+      jump act1_end
+    else:
+      talk izumo idle "Better check everything first."
+  else:
+    talk izumo idle "Locked. There must be a key somewhere."
+
+act1_hotspot_stand:
+  if $data.act1_konpira_won:
+    talk izumo idle "The hand is gone. Only the cup remains."
+  else:
+    choice:
+      talk izumo idle "A sake cup on a lacquered stand. And a pale hand, reaching out of the scroll. Does it want to play?"
+      "Play Konpira Fune Fune":
+        run act1_play_konpira
+      "Leave it":
+        talk izumo idle "Not now."
+
+act1_play_konpira:
+  if (konpira_fune easy):
+    set data.act1_konpira_won true
+    talk izumo idle "The hand falters, and fades into the paper."
+    talk izumo idle "Behind the scroll there's a drawing of a shrine. I know where that is now."
+    unlock_zone act1_shrine
+  else:
+    talk izumo idle "Too slow. The hand is still waiting."
+
+act1_end:
+  talk izumo idle "It opens!"
+  complete_quest act1_escape
+  unlock_zone act1_streets
+  jump act2_start

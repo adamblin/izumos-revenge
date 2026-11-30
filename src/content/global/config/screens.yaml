@@ -1,4 +1,4 @@
-# Screens shared by the whole game. Chapter screens live in each chapter.
+# Screens shared by the whole game. Act screens live in each act.
 screens:
   default:
     background: img/backgrounds/title.svg

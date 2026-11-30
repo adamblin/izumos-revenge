@@ -1,0 +1,6 @@
+items:
+  act1_rusty_key:
+    name: Rusty key
+    description: An old key found in the desk drawer.
+    icon: img/items/act1/rusty_key.svg
+    category: key_items

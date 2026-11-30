@@ -1,6 +1,7 @@
 import type { NarratPluginObject } from "narrat";
 import type { GameConfig } from "../../core/content/ContentAssembler";
 import { USE_STEAM } from "../../constants";
+import { ActsPlugin } from "../acts/ActsPlugin";
 import { SingleLineDialogPlugin } from "../dialog/SingleLineDialogPlugin";
 import { DomItemRevealView } from "../item-reveal/DomItemRevealView";
 import { ItemRevealPlugin } from "../item-reveal/ItemRevealPlugin";
@@ -8,9 +9,14 @@ import { ItemRevealQueue } from "../item-reveal/ItemRevealQueue";
 import { KonpiraPlugin } from "../konpira/KonpiraPlugin";
 import { VisitTracker } from "../visits/VisitTracker";
 import { VisitsPlugin } from "../visits/VisitsPlugin";
+import { parsePuzzleConfig } from "../puzzles/puzzleConfig";
+import { PuzzlesPlugin } from "../puzzles/PuzzlesPlugin";
 import { parseWorldMapConfig } from "../world-map/worldMapConfig";
 import { WorldMapPlugin } from "../world-map/WorldMapPlugin";
 import { SteamPlugin } from "./SteamPlugin";
+
+/** The story is told in three acts, one per day. */
+const STORY_ACTS = 3;
 
 /**
  * Every engine extension the game uses. Add new mechanics here, nowhere else.
@@ -19,11 +25,14 @@ import { SteamPlugin } from "./SteamPlugin";
 export function createPlugins(
   gameConfig: GameConfig,
 ): NarratPluginObject<unknown>[] {
+  const worldMap = new WorldMapPlugin(parseWorldMapConfig(gameConfig.worldMap));
   const plugins: NarratPluginObject<unknown>[] = [
     new VisitsPlugin(new VisitTracker()),
+    new ActsPlugin(STORY_ACTS),
     new SingleLineDialogPlugin(),
     new KonpiraPlugin(),
-    new WorldMapPlugin(parseWorldMapConfig(gameConfig.worldMap)),
+    worldMap,
+    new PuzzlesPlugin(parsePuzzleConfig(gameConfig.puzzles), worldMap),
     new ItemRevealPlugin(
       new ItemRevealQueue(
         new DomItemRevealView({ label: "Item obtained", durationMs: 3500 }),

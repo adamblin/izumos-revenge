@@ -18,7 +18,7 @@ Esta guía explica cómo añadir contenido al juego (diálogos, fondos, personaj
 8. [Objetos e inventario](#8-objetos-e-inventario)
 9. [Misiones](#9-misiones)
 10. [Música y efectos de sonido](#10-música-y-efectos-de-sonido)
-11. [Crear un capítulo nuevo](#11-crear-un-capítulo-nuevo)
+11. [Actos y días](#11-actos-y-días)
 12. [Probar y resolver errores](#12-probar-y-resolver-errores)
 13. [Para programadores](#13-para-programadores)
 
@@ -41,45 +41,50 @@ pnpm start       # abre el juego en el navegador con recarga automática
 
 ```
 src/content/
-├── index.ts                  ← lista de capítulos registrados (añadir aquí los nuevos)
+├── index.ts                  ← lista de módulos registrados (los tres actos)
 ├── global/                   ← configuración general (título, fuentes, idiomas, menú...)
 │   ├── config/*.yaml
-│   └── scripts/main.narrat   ← punto de entrada: decide qué capítulo va primero
+│   └── scripts/main.narrat   ← punto de entrada: decide qué acto va primero
 ├── characters/               ← el reparto: un .yaml por personaje
 │   ├── characters.yaml       ← narrador y jugador
 │   ├── izumo.yaml
 │   └── index.ts              ← registrar aquí cada personaje nuevo
-└── chapters/
-    ├── _template/            ← plantilla para copiar (NO está registrada)
-    └── ch01-prologue/        ← un capítulo = una carpeta autocontenida
-        ├── index.ts          ← qué scripts y qué yaml forman el capítulo
-        ├── config/
-        │   ├── screens.yaml  ← escenas (fondo + hotspots)
-        │   ├── buttons.yaml  ← hotspots clicables
-        │   ├── items.yaml    ← objetos del capítulo
-        │   ├── quests.yaml   ← misiones del capítulo
-        │   ├── map.yaml      ← zonas del mapa del mundo de este capítulo
-        │   └── audio.yaml    ← música y sonidos del capítulo
-        └── scripts/
-            ├── intro.narrat
-            └── room.narrat
+└── acts/                     ← un acto por día (la historia dura 3 días)
+    ├── _template/            ← plantilla de ejemplo (NO está registrada)
+    ├── act1-day1/            ← Acto I = Día 1 (una carpeta autocontenida)
+    │   ├── index.ts          ← qué scripts y qué yaml forman el acto
+    │   ├── config/
+    │   │   ├── screens.yaml  ← escenas (fondo + hotspots)
+    │   │   ├── buttons.yaml  ← hotspots clicables
+    │   │   ├── items.yaml    ← objetos del acto
+    │   │   ├── quests.yaml   ← misiones del acto
+    │   │   ├── map.yaml      ← zonas del mapa del mundo de este acto
+    │   │   ├── puzzles.yaml  ← puzzles de este acto
+    │   │   └── audio.yaml    ← música y sonidos del acto
+    │   └── scripts/
+    │       ├── intro.narrat  ← act1_start: start_act 1
+    │       ├── room.narrat
+    │       └── map.narrat    ← etiquetas de llegada desde el mapa
+    ├── act2-day2/            ← Acto II = Día 2 (misma estructura)
+    └── act3-day3/            ← Acto III = Día 3 (misma estructura)
 
 public/                       ← archivos que el juego carga tal cual
-├── img/backgrounds/chXX/     ← fondos de escena
+├── img/backgrounds/actN/     ← fondos de escena
 ├── img/characters/<id>/      ← retratos por personaje y pose
-├── img/items/chXX/           ← iconos de objetos
+├── img/items/actN/           ← iconos de objetos
 └── audio/music/  audio/sfx/  ← música y efectos
 ```
 
 | Quiero... | Edito |
 |---|---|
-| Escribir o cambiar diálogo | `chapters/chXX-*/scripts/*.narrat` |
-| Añadir un fondo / escena | imagen en `public/img/backgrounds/chXX/` + `config/screens.yaml` |
+| Escribir o cambiar diálogo | `acts/actN-dayN/scripts/*.narrat` |
+| Añadir un fondo / escena | imagen en `public/img/backgrounds/actN/` + `config/screens.yaml` |
 | Hacer clicable una zona | `config/buttons.yaml` + la escena en `screens.yaml` |
 | Añadir un personaje | `characters/<id>.yaml` + `characters/index.ts` + retratos en `public/img/characters/<id>/` |
-| Añadir un objeto | `config/items.yaml` + icono en `public/img/items/chXX/` |
+| Añadir un objeto | `config/items.yaml` + icono en `public/img/items/actN/` |
 | Añadir una misión | `config/quests.yaml` |
-| Añadir una zona al mapa | `config/map.yaml` del capítulo + `unlock_zone` en el script (ver [7.6](#76-mapa-del-mundo)) |
+| Añadir un puzzle | `config/puzzles.yaml` del acto + `solve_puzzle` en el script (ver [7.7](#77-puzzles)) |
+| Añadir una zona al mapa | `config/map.yaml` del acto + `unlock_zone` en el script (ver [7.6](#76-mapa-del-mundo)) |
 | Añadir música | archivo en `public/audio/` + `config/audio.yaml` |
 | Cambiar el título del juego o la velocidad del texto | `global/config/common.yaml` |
 
@@ -87,15 +92,15 @@ public/                       ← archivos que el juego carga tal cual
 
 ## 3. Convenciones obligatorias
 
-Todos los identificadores (escenas, hotspots, objetos, misiones, etiquetas de diálogo) son **globales en todo el juego**. Para que dos capítulos nunca choquen:
+Todos los identificadores (escenas, hotspots, objetos, misiones, etiquetas de diálogo) son **globales en todo el juego**. Para que dos actos nunca choquen:
 
 | Regla | Ejemplo correcto | Incorrecto |
 |---|---|---|
-| Prefijo del capítulo en todo ID | `ch02_harbour`, `ch02_old_map` | `harbour`, `map` |
-| `snake_case`, sin espacios, sin tildes ni ñ | `ch02_fisherman_talk` | `ch02 Pescador-Charla` |
-| Hotspots: `<escena>_<cosa>` | `ch02_harbour_boat` | `boat1` |
-| Etiquetas de hotspot: `chXX_hotspot_<cosa>` | `ch02_hotspot_boat` | `click_boat` |
-| Personajes: sin prefijo (son de todo el juego) | `izumo`, `kenji` | `ch01_izumo` |
+| Prefijo del acto en todo ID | `act2_harbour`, `act2_old_map` | `harbour`, `map` |
+| `snake_case`, sin espacios, sin tildes ni ñ | `act2_fisherman_talk` | `act2 Pescador-Charla` |
+| Hotspots: `<escena>_<cosa>` | `act2_harbour_boat` | `boat1` |
+| Etiquetas de hotspot: `actN_hotspot_<cosa>` | `act2_hotspot_boat` | `click_boat` |
+| Personajes: sin prefijo (son de todo el juego) | `izumo`, `kenji` | `act1_izumo` |
 | Archivos de imagen y audio: minúsculas | `harbour_night.webp` | `Harbour Night.PNG` |
 
 Si dos archivos definen el mismo ID, el juego **no arranca** y la consola muestra exactamente qué ID está repetido y en qué dos archivos (ver [sección 12](#12-probar-y-resolver-errores)).
@@ -106,15 +111,15 @@ Si dos archivos definen el mismo ID, el juego **no arranca** y la consola muestr
 
 | Tipo | Carpeta | Tamaño recomendado | Formato |
 |---|---|---|---|
-| Fondo de escena | `public/img/backgrounds/chXX/` | **1280 × 720** exactos | `.webp` (o `.png`/`.jpg`) |
+| Fondo de escena | `public/img/backgrounds/actN/` | **1280 × 720** exactos | `.webp` (o `.png`/`.jpg`) |
 | Retrato de personaje | `public/img/characters/<id>/` | cuadrado, 256 × 256 o más | `.webp`/`.png` con transparencia |
-| Icono de objeto | `public/img/items/chXX/` | cuadrado, 128 × 128 | `.webp`/`.png` con transparencia |
+| Icono de objeto | `public/img/items/actN/` | cuadrado, 128 × 128 | `.webp`/`.png` con transparencia |
 
 **Cómo se escriben las rutas en los `.yaml`:** siempre relativas a `public/` y **sin** escribir `public/`:
 
 ```yaml
-background: img/backgrounds/ch02/harbour.webp   # ✔
-background: public/img/backgrounds/ch02/harbour.webp   # ✘
+background: img/backgrounds/act2/harbour.webp   # ✔
+background: public/img/backgrounds/act2/harbour.webp   # ✘
 ```
 
 Los archivos `.svg` que hay ahora en `public/img/` son **marcadores de posición**: sustitúyelos por el arte final y actualiza la extensión en el `.yaml` correspondiente.
@@ -200,7 +205,7 @@ Los diálogos se escriben en archivos `.narrat`. Es un lenguaje muy sencillo bas
 ### 6.2 Lo básico
 
 ```narrat
-ch02_start:
+act2_start:
   "Texto del narrador. Sale sin nombre."
   talk izumo idle "Esto lo dice Izumo con la pose idle."
   think izumo idle "Esto lo piensa Izumo (no lo dice en voz alta)."
@@ -214,17 +219,17 @@ El cuadro funciona como una **viñeta**: muestra solo la línea actual, centrada
 ### 6.3 Decisiones
 
 ```narrat
-ch02_fisherman:
+act2_fisherman:
   choice:
     talk kenji idle "¿Me ayudarás o no?"      // la pregunta (opcional)
     "Te ayudaré":
-      set data.ch02_helped_kenji true
+      set data.act2_helped_kenji true
       talk kenji idle "Gracias."
     "Ahora no":
       talk kenji angry "Como quieras."
-    "Darle el mapa" if (has_item? ch02_old_map 1):   // solo aparece si se cumple
-      remove_item ch02_old_map 1
-      jump ch02_map_given
+    "Darle el mapa" if (has_item? act2_old_map 1):   // solo aparece si se cumple
+      remove_item act2_old_map 1
+      jump act2_map_given
 ```
 
 ### 6.4 Variables y condiciones
@@ -232,30 +237,30 @@ ch02_fisherman:
 Las variables de historia se guardan en `data.` y se leen con `$data.`. Se guardan automáticamente con la partida.
 
 ```narrat
-  set data.ch02_coins 3            // asignar
-  add data.ch02_coins 2            // sumar
-  set data.ch02_helped_kenji true
+  set data.act2_coins 3            // asignar
+  add data.act2_coins 2            // sumar
+  set data.act2_helped_kenji true
 
-  if $data.ch02_helped_kenji:
+  if $data.act2_helped_kenji:
     talk kenji idle "Amigo mío."
   else:
     talk kenji idle "¿Tú otra vez?"
 
-  if (>= $data.ch02_coins 5):
+  if (>= $data.act2_coins 5):
     "Tienes suficiente dinero."
 ```
 
 Operadores disponibles (siempre entre paréntesis y delante): `==` `!=` `>` `<` `>=` `<=` `!` `&&` `||`.
-Ejemplo: `if (&& $data.ch02_helped_kenji (has_item? ch02_old_map 1)):`
+Ejemplo: `if (&& $data.act2_helped_kenji (has_item? act2_old_map 1)):`
 
-Prefija también las variables con el capítulo (`data.ch02_...`) para no pisar las de otro capítulo.
+Prefija también las variables con el acto (`data.act2_...`) para no pisar las de otro acto.
 
 ### 6.5 Saltar entre etiquetas
 
 | Comando | Qué hace |
 |---|---|
-| `jump ch02_end` | Va a esa etiqueta y **no vuelve**. |
-| `run ch02_common_reaction` | Ejecuta esa etiqueta y **vuelve** a la línea siguiente (como una subrutina). |
+| `jump act2_end` | Va a esa etiqueta y **no vuelve**. |
+| `run act2_common_reaction` | Ejecuta esa etiqueta y **vuelve** a la línea siguiente (como una subrutina). |
 
 ### 6.6 Otros comandos útiles
 
@@ -263,7 +268,7 @@ Prefija también las variables con el capítulo (`data.ch02_...`) para no pisar 
   wait 1000                        // pausa de 1 segundo
   clear_dialog                     // limpia el cuadro (ya se hace solo en cada línea)
   notify "Has aprendido algo"      // aviso emergente
-  set_screen ch02_harbour          // cambia de escena (ver sección 7)
+  set_screen act2_harbour          // cambia de escena (ver sección 7)
 ```
 
 ### 6.7 Tooltips (palabras con explicación)
@@ -284,16 +289,16 @@ Y úsala en un diálogo así: `"Dicen que aquí vive un @t{kami}@."`
 Juego tradicional de los banquetes con geishas. Dos jugadores se turnan al ritmo de la canción, cada vez más rápido, y pierde quien se equivoca de mano o pierde el compás. Se lanza desde cualquier script y devuelve si el jugador ha ganado:
 
 ```narrat
-ch02_play_konpira:
+act2_play_konpira:
   if (konpira_fune normal):
-    set data.ch02_konpira_won true
+    set data.act2_konpira_won true
     talk izumo idle "He ganado."
   else:
     talk izumo idle "Otra vez será."
 ```
 
 - **Dificultad:** `easy`, `normal` (si no se indica ninguna) o `hard`. Una partida bien jugada dura unos 20–30 s en cualquiera de ellas.
-- **Reintentos:** el juego no los gestiona. Decide en el script si el jugador puede volver a intentarlo. En `ch01-prologue/scripts/room.narrat` hay un ejemplo.
+- **Reintentos:** el juego no los gestiona. Decide en el script si el jugador puede volver a intentarlo. En `act1-day1/scripts/room.narrat` hay un ejemplo.
 - **Textos:** reglas, botones y letra de la canción están en `src/game/konpira/konpiraTexts.ts`.
 - **Arte:** `public/img/minigames/konpira/` (`palm.svg`, `fist.svg`, `cup.svg`, `tray.svg`). Las manos deben tener la muñeca abajo y centrada, porque la manga se dibuja ahí. El rival usa las mismas imágenes giradas.
 - **Ritmo:** velocidad y errores del rival de cada dificultad se ajustan en `src/game/konpira/KonpiraDifficulty.ts`.
@@ -310,11 +315,11 @@ Una **escena** (`screen`) es un fondo más las zonas clicables (**hotspots**) qu
 
 ```yaml
 screens:
-  ch02_harbour:
-    background: img/backgrounds/ch02/harbour.webp
+  act2_harbour:
+    background: img/backgrounds/act2/harbour.webp
     buttons:
-      - ch02_harbour_boat
-      - ch02_harbour_fisherman
+      - act2_harbour_boat
+      - act2_harbour_fisherman
 ```
 
 ### 7.2 Crear los hotspots
@@ -323,12 +328,12 @@ screens:
 
 ```yaml
 buttons:
-  ch02_harbour_boat:
+  act2_harbour_boat:
     enabled: true
     text: Barca                    # etiqueta que aparece al pasar el ratón
     cssClass: hotspot              # esquinas bermellón + sello que late; al pasar el ratón, borde y nombre
     position: { left: 120, top: 400, width: 300, height: 180 }
-    action: ch02_hotspot_boat      # etiqueta .narrat que se ejecuta al hacer clic
+    action: act2_hotspot_boat      # etiqueta .narrat que se ejecuta al hacer clic
 ```
 
 > Con `cssClass: hotspot` el jugador ve siempre **cuatro esquinas bermellón** que enmarcan la zona y un **sello rojo que late** en el centro, así distingue lo clicable del decorado sin ir buscando con el ratón. Ajusta el rectángulo al objeto (sin márgenes de más) para que las esquinas lo enmarquen bien, y evita que el centro caiga sobre un detalle importante del dibujo, porque ahí se pinta el sello.
@@ -342,16 +347,16 @@ Si quieres un hotspot con imagen propia (por ejemplo un objeto que desaparece al
 Este es el patrón de toda escena explorable:
 
 ```narrat
-ch02_harbour_enter:
-  set_screen ch02_harbour
-  if (visited? ch02_harbour):
+act2_harbour_enter:
+  set_screen act2_harbour
+  if (visited? act2_harbour):
     talk izumo idle "El puerto otra vez."
   else:
     talk izumo idle "Así que este es el puerto..."
-  mark_visited ch02_harbour
+  mark_visited act2_harbour
   // la etiqueta termina aquí: el jugador recupera el control y puede hacer clic
 
-ch02_hotspot_boat:
+act2_hotspot_boat:
   talk izumo idle "Una barca vieja."
   // termina sin jump: el jugador sigue explorando
 ```
@@ -363,8 +368,8 @@ ch02_hotspot_boat:
 ### 7.4 Activar y desactivar hotspots
 
 ```narrat
-  set_button ch02_harbour_boat false     // ocultar (p. ej. tras coger el objeto)
-  set_button ch02_harbour_boat true      // volver a mostrar
+  set_button act2_harbour_boat false     // ocultar (p. ej. tras coger el objeto)
+  set_button act2_harbour_boat true      // volver a mostrar
 ```
 
 Para un hotspot que **no** debe estar visible al principio, pon `enabled: false` en el `.yaml` y actívalo desde el script cuando toque.
@@ -374,12 +379,12 @@ Para un hotspot que **no** debe estar visible al principio, pon `enabled: false`
 Crea un hotspot de salida cuya `action` sea la etiqueta de entrada de la otra escena:
 
 ```yaml
-  ch02_harbour_exit_town:
+  act2_harbour_exit_town:
     enabled: true
     text: Al pueblo
     cssClass: hotspot
     position: { left: 0, top: 200, width: 80, height: 400 }
-    action: ch02_town_enter
+    action: act2_town_enter
 ```
 
 ### 7.6 Mapa del mundo
@@ -394,16 +399,16 @@ En la barra de menú del juego hay un botón **Map** que abre el mapa. Cada **zo
 
 Cuando se desbloquea una zona aparece un aviso, el botón **Map** muestra un punto rojo y la zona lleva la etiqueta **New** hasta que el jugador abre el mapa. Solo se puede viajar cuando no hay ningún diálogo en curso (igual que con los hotspots).
 
-**1. Declarar las zonas** en `config/map.yaml` del capítulo (y que el `index.ts` del capítulo lo incluya en `gameConfig: { worldMap: [map] }`; la plantilla ya lo trae):
+**1. Declarar las zonas** en `config/map.yaml` del acto (y que el `index.ts` del acto lo incluya en `gameConfig: { worldMap: [map] }`; la plantilla ya lo trae):
 
 ```yaml
 zones:
-  ch02_harbour:
+  act2_harbour:
     name: Harbour
     description: Boats and fishermen.          # opcional
     lockedHint: Ask around town about the sea. # opcional: pista mientras está bloqueada
     position: { left: 640, top: 360 }          # centro del sello, en píxeles del mapa 1280 × 720
-    action: ch02_harbour_enter                 # etiqueta que se ejecuta al viajar
+    action: act2_harbour_enter                 # etiqueta que se ejecuta al viajar
     unlocked: true                             # opcional: solo si se conoce desde el principio
 ```
 
@@ -412,30 +417,105 @@ La imagen del mapa se cambia en `src/content/global/config/map.yaml` (`backgroun
 **2. Desbloquear la zona** desde el script, como premio al resolver un puzzle o ganar un minijuego:
 
 ```narrat
-ch02_play_konpira:
+act2_play_konpira:
   if (konpira_fune normal):
     talk izumo idle "He ganado. Ahora sé dónde está el puerto."
-    unlock_zone ch02_harbour
+    unlock_zone act2_harbour
 ```
 
 | Comando | Qué hace |
 |---|---|
-| `unlock_zone ch02_harbour` | Desbloquea la zona y muestra el aviso (solo la primera vez). |
-| `if (zone_unlocked? ch02_harbour):` | Consulta si ya está desbloqueada. |
-| `set_current_zone ch02_harbour` | Marca "estás aquí" (también la desbloquea). Ponlo al entrar en una zona por historia, sin pasar por el mapa. |
-| `open_map` | Abre el mapa, por ejemplo al terminar un capítulo para que el jugador elija adónde ir. |
+| `unlock_zone act2_harbour` | Desbloquea la zona y muestra el aviso (solo la primera vez). |
+| `if (zone_unlocked? act2_harbour):` | Consulta si ya está desbloqueada. |
+| `set_current_zone act2_harbour` | Marca "estás aquí" (también la desbloquea). Ponlo al entrar en una zona por historia, sin pasar por el mapa. |
+| `open_map` | Abre el mapa, por ejemplo al terminar un acto para que el jugador elija adónde ir. |
 
 **3. Escribir la etiqueta de llegada** (`action`). Al viajar se cierra el mapa y se salta a esa etiqueta; lo normal es que cambie de escena y devuelva el control al jugador:
 
 ```narrat
-ch02_travel_harbour:
-  set_screen ch02_harbour
-  jump ch02_harbour_enter
+act2_travel_harbour:
+  set_screen act2_harbour
+  jump act2_harbour_enter
 ```
 
-El estado del mapa (zonas desbloqueadas y actual) se guarda con la partida. Hay un ejemplo completo en `ch01-prologue`: `config/map.yaml`, `scripts/map.narrat`, y los `unlock_zone` de `room.narrat` (ganar al Konpira desbloquea el santuario; salir de la habitación, las calles).
+El estado del mapa (zonas desbloqueadas y actual) se guarda con la partida. Hay un ejemplo completo en `act1-day1`: `config/map.yaml`, `scripts/map.narrat`, y los `unlock_zone` de `room.narrat` (ganar al Konpira desbloquea el santuario; salir de la habitación, las calles).
 
 > Los textos de la interfaz del mapa ("Map", "Travel", "You are here"...) están en `src/game/world-map/worldMapTexts.ts`.
+
+### 7.7 Puzzles
+
+Un puzzle se **declara** en `config/puzzles.yaml` del acto y se **abre** desde el script con `solve_puzzle`. Se abre una ventana sobre la escena y el juego se encarga de comprobar la respuesta, contar los intentos, dar las pistas y entregar la recompensa. Todo se guarda con la partida.
+
+Hay dos tipos:
+
+| Tipo | Qué hace el jugador | Para |
+|---|---|---|
+| `code` | Escribe una respuesta | Contraseñas, acertijos |
+| `code` + `symbols` | Gira una rueda por cada carácter de la respuesta | Candados de combinación |
+| `items` | Elige uno o varios objetos de su inventario | Usar una llave, combinar objetos |
+
+**1. Declararlo** en `config/puzzles.yaml`:
+
+```yaml
+puzzles:
+  act2_riddle_gate:                 # respuesta escrita
+    type: code
+    title: The temple gate
+    prompt: "What has roots nobody sees, and is taller than trees?"
+    answer: A mountain
+    hints:                          # opcional: se revelan una a una
+      - It never moves.
+      - You can see one from Izumo's room.
+    reward:                         # opcional
+      zone: act2_temple             # desbloquea una zona del mapa
+
+  act1_desk_lock:                   # candado de ruedas
+    type: code
+    title: The drawer lock
+    prompt: Three wheels of kanji turn on the lock of the drawer.
+    symbols: [日, 月, 山, 川, 波, 風]  # lo que muestra cada rueda (un carácter cada uno)
+    answer: 日山波                   # una rueda por carácter
+    reward:
+      items:
+        act1_rusty_key: 1           # objeto: cantidad
+
+  act2_lantern:                     # usar objetos
+    type: items
+    title: The dark lantern
+    prompt: The lantern is cold and empty.
+    requires: [act2_oil, act2_matches]   # varios = hay que usarlos juntos
+    consume: true                   # opcional (true por defecto): los objetos se gastan
+```
+
+- Las respuestas escritas no distinguen mayúsculas, tildes ni espacios de más: `"  el Dragón "` acierta `El dragon`.
+- Las respuestas numéricas (`answer: 1234`) también valen.
+- La recompensa se da sola al resolverlo: los objetos salen con su tarjeta y la zona con su aviso. No hace falta escribir `add_item` ni `unlock_zone`.
+
+**2. Abrirlo** desde el script:
+
+```narrat
+act1_hotspot_desk:
+  if (puzzle_solved? act1_desk_lock):
+    talk izumo idle "The drawer is empty now."
+  else:
+    "The drawer is locked. Three wheels with kanji turn on its lock."
+    if (solve_puzzle act1_desk_lock):
+      "Click. Inside the drawer there is a rusty key."
+    else:
+      talk izumo idle "Maybe there's a clue somewhere in this room."
+```
+
+| Comando | Qué hace |
+|---|---|
+| `if (solve_puzzle act1_desk_lock):` | Abre el puzzle. Devuelve `true` si lo resuelve (la recompensa ya se ha dado) y `false` si el jugador pulsa **Leave it** o Escape. Si ya estaba resuelto, devuelve `true` sin abrir nada. |
+| `if (puzzle_solved? act1_desk_lock):` | Consulta si ya está resuelto. |
+| `if (> (puzzle_attempts? act1_desk_lock) 3):` | Intentos hechos hasta ahora. Sirve para que un personaje reaccione si el jugador se atasca. |
+
+El jugador puede intentarlo tantas veces como quiera sin cerrar la ventana. Las pistas que ya ha visto siguen ahí la próxima vez que lo abra.
+
+> En un puzzle de objetos, si el jugador no lleva nada se le dice que no tiene nada útil. Si sabes que necesita un objeto concreto, puedes comprobarlo antes con `has_item?`, como hace la puerta en `act1-day1/scripts/room.narrat`.
+
+Hay un ejemplo completo en el Acto 1: el cajón del escritorio es un candado de kanji cuya pista es el pergamino del fondo (sol, montaña y ola, de arriba abajo), y la puerta se abre usando la llave que hay dentro. Los textos de la ventana ("Try", "Leave it", "Hint"...) están en `src/game/puzzles/puzzleTexts.ts`.
 
 ---
 
@@ -445,22 +525,22 @@ El estado del mapa (zonas desbloqueadas y actual) se guarda con la partida. Hay 
 
 ```yaml
 items:
-  ch02_old_map:
+  act2_old_map:
     name: Mapa viejo
     description: Un mapa del puerto con una cruz roja.
-    icon: img/items/ch02/old_map.webp
+    icon: img/items/act2/old_map.webp
     category: key_items           # categoría definida en global/config/items.yaml
     onUse:                        # opcional: qué pasa al usarlo desde el inventario
       action: run
-      label: ch02_use_old_map
+      label: act2_use_old_map
 ```
 
 En los scripts:
 
 ```narrat
-  add_item ch02_old_map 1
-  remove_item ch02_old_map 1
-  if (has_item? ch02_old_map 1):
+  add_item act2_old_map 1
+  remove_item act2_old_map 1
+  if (has_item? act2_old_map 1):
     "Tienes el mapa."
 ```
 
@@ -481,7 +561,7 @@ Por eso conviene que cada objeto tenga:
 
 ```yaml
 quests:
-  ch02_find_boat:
+  act2_find_boat:
     title: Una barca para huir
     description: Izumo necesita salir de la isla.
     category: main
@@ -496,11 +576,11 @@ quests:
 En los scripts:
 
 ```narrat
-  start_quest ch02_find_boat
-  start_objective ch02_find_boat get_oars
-  complete_objective ch02_find_boat talk_fisherman
-  complete_quest ch02_find_boat
-  if (objective_completed? ch02_find_boat get_oars):
+  start_quest act2_find_boat
+  start_objective act2_find_boat get_oars
+  complete_objective act2_find_boat talk_fisherman
+  complete_quest act2_find_boat
+  if (objective_completed? act2_find_boat get_oars):
     "Ya tienes los remos."
 ```
 
@@ -509,22 +589,22 @@ En los scripts:
 ## 10. Música y efectos de sonido
 
 1. Guarda el archivo en `public/audio/music/` o `public/audio/sfx/` (`.mp3` u `.ogg`).
-2. Decláralo en el `config/audio.yaml` del capítulo:
+2. Decláralo en el `config/audio.yaml` del acto:
 
    ```yaml
    files:
-     ch02_harbour_theme:
-       src: audio/music/ch02_harbour_theme.mp3
+     act2_harbour_theme:
+       src: audio/music/act2_harbour_theme.mp3
        loop: true
-     ch02_door_creak:
-       src: audio/sfx/ch02_door_creak.mp3
+     act2_door_creak:
+       src: audio/sfx/act2_door_creak.mp3
    ```
 
 3. Úsalo en los scripts:
 
    ```narrat
-     play music ch02_harbour_theme
-     play sound ch02_door_creak
+     play music act2_harbour_theme
+     play sound act2_door_creak
      stop music
    ```
 
@@ -532,24 +612,78 @@ El volumen general y los fundidos se configuran en `src/content/global/config/au
 
 ---
 
-## 11. Crear un capítulo nuevo
+## 11. Actos y días
 
-1. **Copia** la carpeta `src/content/chapters/_template/` y renómbrala, p. ej. `ch02-harbour`.
-2. **Busca y reemplaza** `chXX` por `ch02` en todos los archivos de la carpeta nueva.
-3. En `index.ts` del capítulo, cambia `id: "chXX-name"` por `id: "ch02-harbour"` y el comentario de descripción.
-4. **Regístralo** en `src/content/index.ts`:
+La historia dura **tres días** y se cuenta en **tres actos**: un acto = un día. Cada acto es una carpeta autocontenida en `src/content/acts/`, que ya existe y está registrada:
 
-   ```ts
-   import prologue from "./chapters/ch01-prologue";
-   import harbour from "./chapters/ch02-harbour";   // ← nuevo
+| Acto | Día | Carpeta | Prefijo de IDs | Etiqueta de entrada |
+|---|---|---|---|---|
+| I | 1 | `acts/act1-day1/` | `act1_` | `act1_start` |
+| II | 2 | `acts/act2-day2/` | `act2_` | `act2_start` |
+| III | 3 | `acts/act3-day3/` | `act3_` | `act3_start` |
 
-   export const contentModules = [global, characters, prologue, harbour];
-   ```
+### 11.1 Empezar un acto (y un día)
 
-5. **Conéctalo con la historia**: al final del capítulo anterior, `jump ch02_start`.
-6. Si añades más scripts al capítulo, impórtalos en su `index.ts` y añádelos a `scripts: [...]`. Un archivo `.narrat` que no esté importado **no existe** para el juego.
+La etiqueta de entrada de cada acto empieza con `start_act`:
 
-> Para probar un capítulo directamente sin jugar los anteriores, cambia temporalmente el `jump` de `src/content/global/scripts/main.narrat`. No subas ese cambio.
+```narrat
+act2_start:
+  start_act 2 "The market"     // el título es opcional
+  set_screen act2_market
+```
+
+`start_act` muestra a pantalla completa el cartel **Act II · Day 2 · The market** y espera a que el jugador haga clic (o a que pasen unos segundos). Además actualiza el indicador **Day 2** de la esquina superior izquierda, que se guarda con la partida.
+
+### 11.2 Pasar al acto siguiente
+
+Al final de un acto, salta a la entrada del siguiente:
+
+```narrat
+act1_end:
+  talk izumo idle "It opens!"
+  jump act2_start
+```
+
+No hace falta nada más: cuando `start_act 2` ve que el día 1 estaba en curso, primero reproduce la **animación de anochecer** (el sol bermellón se pone tras el Fuji, el cielo pasa por el ocaso a la noche, sale la luna y aparecen las estrellas, con el texto *"The first day comes to an end"*) y desde la noche aparece el cartel del día siguiente. Dura unos 6 segundos y el jugador puede saltarla con un clic.
+
+**El último día** no tiene un `start_act` detrás, así que su anochecer se pone a mano con `end_day`. La noche se funde de vuelta al juego y el script sigue:
+
+```narrat
+act3_end:
+  talk izumo idle "It's over."
+  end_day
+  "The end."
+```
+
+> Si usas `end_day` justo antes de `jump act2_start`, el anochecer no se repite: `start_act` ya sabe que ese día terminó.
+
+> Los textos del cartel y del anochecer ("Act II", "Day 2", "The first day comes to an end"...) están en `src/game/acts/actTexts.ts`.
+
+### 11.3 Consultar en qué día estamos
+
+Útil en salas o diálogos que se repiten en varios días:
+
+```narrat
+act1_hotspot_lantern:
+  if (== (current_act?) 1):
+    talk izumo idle "Still the first day."
+  else:
+    talk izumo idle "This lantern again."
+```
+
+`current_act?` devuelve `1`, `2` o `3` (y `0` antes del primer `start_act`).
+
+### 11.4 Contenido que dura varios días
+
+Cada sala, objeto, misión o zona del mapa se declara **una sola vez**, en el acto donde aparece por primera vez, con el prefijo de ese acto. Después se puede usar desde cualquier acto. Por ejemplo, si la habitación de Izumo sale en los tres días, sigue llamándose `act1_room` el día 3.
+
+### 11.5 Añadir scripts a un acto
+
+Si añades más scripts a un acto, impórtalos en su `index.ts` y añádelos a `scripts: [...]`. Un archivo `.narrat` que no esté importado **no existe** para el juego.
+
+> Para probar un acto directamente sin jugar los anteriores, cambia temporalmente el `jump` de `src/content/global/scripts/main.narrat` (p. ej. `jump act2_start`). No subas ese cambio.
+
+> La carpeta `acts/_template/` es una plantilla de ejemplo (no está registrada) con la estructura mínima de un acto.
 
 ---
 
@@ -559,23 +693,25 @@ Abre la consola del navegador (**F12 → Console**) cuando algo no funcione. En 
 
 | Síntoma / mensaje | Causa | Solución |
 |---|---|---|
-| `Config conflict: "buttons.buttons.door..." is defined in both "A" and "B"` | Dos archivos usan el mismo ID | Renombra uno con el prefijo de su capítulo |
+| `Config conflict: "buttons.buttons.door..." is defined in both "A" and "B"` | Dos archivos usan el mismo ID | Renombra uno con el prefijo de su acto |
 | `Unknown command xxx` | Comando mal escrito o falta un `talk` delante | Revisa la ortografía; las líneas de personaje empiezan por `talk` |
 | `Wrong double indentation` / `Can't detect indentation level` | Sangría incorrecta | Usa siempre 2 espacios, sin tabuladores |
 | `Button X doesn't exist in the config` | `set_button` con un ID que no está en `buttons.yaml` | Revisa el ID |
-| `Map zone "X" doesn't exist` | `unlock_zone` u otro comando de mapa con un ID que no está en ningún `map.yaml` | Revisa el ID o el `gameConfig` del capítulo |
+| `Map zone "X" doesn't exist` | `unlock_zone` u otro comando de mapa con un ID que no está en ningún `map.yaml` | Revisa el ID o el `gameConfig` del acto |
+| `Puzzle "X" doesn't exist` | `solve_puzzle` u otro comando de puzzles con un ID que no está en ningún `puzzles.yaml` | Revisa el ID o el `gameConfig` del acto |
+| `puzzles config: puzzle "X" ...` | A un puzzle le falta `title`, `prompt`, `answer` o `requires`; o la respuesta usa un símbolo que no está en `symbols`; o la recompensa apunta a una zona que no existe | Corrige el puzzle en `puzzles.yaml` |
 | `worldMap config: zone "X" needs ...` | A una zona le falta `name`, `action` o `position`, o está fuera del mapa | Completa la zona en `map.yaml` |
 | Imagen que no aparece (404 en consola) | Ruta mal escrita o con `public/` | Ruta relativa a `public/`, respeta mayúsculas |
 | El hotspot no está donde debería | El fondo no mide 1280 × 720 | Reescala el fondo o recalcula coordenadas |
 | Cambié un `.yaml` y no pasa nada | Los `.yaml` no se recargan en caliente | Pulsa F5 |
-| El capítulo nuevo no aparece | No está registrado en `src/content/index.ts` o falta un `jump` | Ver [sección 11](#11-crear-un-capítulo-nuevo) |
-| Un `.narrat` nuevo "no existe" | No está importado en el `index.ts` del capítulo | Impórtalo y añádelo a `scripts` |
+| Un acto no empieza | Falta el `jump actN_start` al final del acto anterior | Ver [sección 11](#11-actos-y-días) |
+| Un `.narrat` nuevo "no existe" | No está importado en el `index.ts` del acto | Impórtalo y añádelo a `scripts` |
 
 **Checklist antes de subir cambios**
 
 - [ ] El juego arranca con `pnpm start` sin errores en consola.
 - [ ] He jugado el tramo que he cambiado de principio a fin.
-- [ ] Todos mis IDs y variables llevan el prefijo del capítulo.
+- [ ] Todos mis IDs y variables llevan el prefijo del acto.
 - [ ] `pnpm run type-check` pasa.
 - [ ] No he dejado cambiado el `jump` de `main.narrat` para pruebas.
 
@@ -607,6 +743,17 @@ src/
 │   │   └── VisitsPlugin.ts          adaptador que lo registra en Narrat
 │   ├── dialog/                      cuadro de diálogo de una sola línea
 │   ├── item-reveal/                 tarjeta al obtener un objeto
+│   ├── acts/                        actos y días
+│   │   ├── StoryCalendar.ts         dominio puro: acto actual (1 acto = 1 día)
+│   │   ├── actCommands.ts           start_act, end_day, current_act?
+│   │   ├── DomActViews.ts           anochecer, cartel "Act II · Day 2" e indicador del día
+│   │   └── ActsPlugin.ts            adaptador; el número de actos está en plugins/index.ts
+│   ├── puzzles/                     puzzles (solve_puzzle)
+│   │   ├── Puzzle.ts                dominio puro: definiciones, respuestas, intentos y pistas
+│   │   ├── puzzleConfig.ts          valida la sección puzzles de los puzzles.yaml
+│   │   ├── puzzleCommands.ts        solve_puzzle, puzzle_solved?, puzzle_attempts?
+│   │   ├── DomPuzzleView.ts         ventana: respuesta escrita, ruedas o inventario
+│   │   └── PuzzlesPlugin.ts         adaptador: inventario de narrat y recompensas (objetos + zonas)
 │   ├── world-map/                   mapa del mundo (botón Map del menú)
 │   │   ├── WorldMap.ts              dominio puro: zonas desbloqueadas, actual y no vistas
 │   │   ├── worldMapConfig.ts        valida la sección worldMap de los map.yaml
@@ -629,7 +776,7 @@ Cómo se aplican los principios:
 | Principio | Dónde |
 |---|---|
 | **S**ingle responsibility | `ContentAssembler` ensambla, `StrictDeepMerge` fusiona, `VisitTracker` modela, `VisitsPlugin` adapta, `bootstrap` arranca. |
-| **O**pen/closed | Un capítulo, personaje o mecánica nueva se **añade** (carpeta + una línea en una lista); no se modifica código existente. |
+| **O**pen/closed | Un acto, personaje o mecánica nueva se **añade** (carpeta + una línea en una lista); no se modifica código existente. |
 | **L**iskov | Cualquier `ConfigMergeStrategy` es intercambiable en `ContentAssembler`. |
 | **I**nterface segregation | Los comandos solo ven `VisitRegistry` (`markVisited`/`hasVisited`), no los métodos de guardado del tracker. |
 | **D**ependency inversion | `ContentAssembler` depende de la abstracción `ConfigMergeStrategy`; los comandos dependen de `VisitRegistry`. Las dependencias se inyectan por constructor en `createPlugins()`. |

@@ -14,13 +14,13 @@ pnpm run desktop      # build + Electron
 
 ## Añadir contenido
 
-📖 **[docs/GUIA_CONTENIDO.md](docs/GUIA_CONTENIDO.md)**: diálogos, escenas y hotspots, personajes, objetos, misiones, música y cómo crear capítulos.
+📖 **[docs/GUIA_CONTENIDO.md](docs/GUIA_CONTENIDO.md)**: diálogos, escenas y hotspots, personajes, objetos, misiones, música y cómo funcionan los actos y los días.
 
 ## Estructura
 
 | Carpeta | Contenido | Quién la toca |
 |---|---|---|
-| `src/content/` | Capítulos, personajes y configuración (`.narrat` + `.yaml`) | Equipo narrativo |
+| `src/content/` | Actos (uno por día), personajes y configuración (`.narrat` + `.yaml`) | Equipo narrativo |
 | `public/` | Imágenes, audio y fuentes | Arte y sonido |
 | `src/game/` | Mecánicas propias (comandos `.narrat` personalizados, plugins) | Programación |
 | `src/core/` | Ensamblado del contenido y arranque del motor | Programación |

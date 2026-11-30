@@ -19,7 +19,7 @@ export type GameConfigFragments = Readonly<
 >;
 
 /**
- * A self-contained piece of game content (the global setup, the cast, a chapter...).
+ * A self-contained piece of game content (the global setup, the cast, an act...).
  * Modules never reference each other in code: they are only combined by the ContentAssembler.
  */
 export interface ContentModule {

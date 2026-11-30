@@ -1,0 +1,9 @@
+// Act X entry point (= day X). The previous act ends with "jump actX_start".
+// start_act shows the "Act X · Day X" title card and updates the day badge.
+actX_start:
+  start_act X
+  set_screen actX_place
+  "Write the first line of the act here."
+
+actX_hotspot_thing:
+  "Description of the thing the player clicked."

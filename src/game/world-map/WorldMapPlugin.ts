@@ -15,7 +15,10 @@ import {
   type WorldMapDefinition,
   type ZoneDefinition,
 } from "./WorldMap";
-import { createWorldMapCommands } from "./worldMapCommands";
+import {
+  createWorldMapCommands,
+  type ZoneUnlockAnnouncer,
+} from "./worldMapCommands";
 import { defineWorldMapStore } from "./worldMapStore";
 import { createWorldMapTab, type Traveler } from "./WorldMapTab";
 import { WORLD_MAP_TEXTS, type WorldMapTexts } from "./worldMapTexts";
@@ -44,6 +47,7 @@ export class WorldMapPlugin extends NarratPlugin<unknown> {
   customStores: CustomStores;
   customMenuButtons: CustomMenuButton[];
   private readonly map: WorldMap;
+  private readonly announcer: ZoneUnlockAnnouncer;
   private stopNewsWatcher?: WatchStopHandle;
 
   constructor(
@@ -55,17 +59,13 @@ export class WorldMapPlugin extends NarratPlugin<unknown> {
     const map = reactive(new WorldMap(definition)) as WorldMap;
     this.map = map;
 
-    this.customCommands = createWorldMapCommands(
-      map,
-      {
-        announce: (zone) =>
-          void useNotifications().addNotification(
-            texts.unlockedTitle,
-            zone.name,
-          ),
-      },
-      { open: () => useMenu().openMenu(MENU_ID) },
-    ) as CommandPlugin<unknown>[];
+    this.announcer = {
+      announce: (zone) =>
+        void useNotifications().addNotification(texts.unlockedTitle, zone.name),
+    };
+    this.customCommands = createWorldMapCommands(map, this.announcer, {
+      open: () => useMenu().openMenu(MENU_ID),
+    }) as CommandPlugin<unknown>[];
 
     this.customStores = { worldMap: defineWorldMapStore(map) };
 
@@ -96,6 +96,16 @@ export class WorldMapPlugin extends NarratPlugin<unknown> {
         },
       },
     ];
+  }
+
+  /** For other mechanics (e.g. puzzle rewards): same as the unlock_zone command. */
+  unlockZone(zoneId: string): void {
+    const zone = this.map.unlock(zoneId);
+    if (zone) this.announcer.announce(zone);
+  }
+
+  hasZone(zoneId: string): boolean {
+    return this.map.zones.some((zone) => zone.id === zoneId);
   }
 
   /** Marks the menu button while there are unlocked zones the player hasn't seen yet. */

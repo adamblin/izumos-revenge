@@ -1,0 +1,9 @@
+# Zones of the world map for this act (see docs/GUIA_CONTENIDO.md, "Mapa del mundo").
+# Example:
+#   actX_harbour:
+#     name: Harbour
+#     description: Boats and fishermen.
+#     lockedHint: Ask around town about the sea.
+#     position: { left: 640, top: 360 }
+#     action: actX_harbour_enter
+zones: {}

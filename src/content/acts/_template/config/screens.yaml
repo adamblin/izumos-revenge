@@ -1,0 +1,6 @@
+# A screen = one background + the hotspots (buttons) that can be clicked on it.
+screens:
+  actX_place:
+    background: img/backgrounds/actX/place.webp
+    buttons:
+      - actX_place_thing

@@ -1,4 +1,4 @@
-# Global audio options. Music and sound files are declared in each chapter (audio.yaml).
+# Global audio options. Music and sound files are declared in each act (audio.yaml).
 files: {}
 options:
   volume: 0.5

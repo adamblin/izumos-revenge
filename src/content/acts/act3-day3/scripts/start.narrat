@@ -1,0 +1,10 @@
+// Act 3 entry point = day 3, the last day. Act 2 ends with "jump act3_start".
+// start_act shows the "Act III · Day 3" title card and updates the day badge.
+act3_start:
+  start_act 3
+  set_screen default
+  // PLACEHOLDER: replace with the real opening of day 3
+  "The third and last day begins. (Act 3 not written yet.)"
+  // The last day has no next start_act, so its nightfall is played by hand
+  end_day
+  "The end. (Placeholder.)"

@@ -1,0 +1,8 @@
+# A screen = one background + the hotspots (buttons) that can be clicked on it.
+screens:
+  act1_room:
+    background: img/backgrounds/act1/room.svg
+    buttons:
+      - act1_room_desk
+      - act1_room_door
+      - act1_room_stand

@@ -1,0 +1,3 @@
+# Hotspots. Coordinates are in background pixels (1280x720).
+# Example: see acts/act1-day1/config/buttons.yaml
+buttons: {}

@@ -1,0 +1,6 @@
+# Music and sound effects for this act. Files go in /public/audio/...
+# Example (uncomment once the file exists):
+#   act1_theme:
+#     loop: true
+#     src: audio/music/act1_theme.mp3
+files: {}

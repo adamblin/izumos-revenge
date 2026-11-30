@@ -1,0 +1,27 @@
+# Puzzles of this act (see docs/GUIA_CONTENIDO.md, "Puzzles").
+# Open one from a script with: if (solve_puzzle act1_desk_lock):
+puzzles:
+  # Combination lock: one wheel per character of the answer, turning through "symbols".
+  # The clue is the scroll in the alcove: sun, mountain and wave, from top to bottom.
+  act1_desk_lock:
+    type: code
+    title: The drawer lock
+    prompt: Three wheels of kanji turn on the lock of the drawer.
+    symbols: [日, 月, 山, 川, 波, 風]
+    answer: 日山波
+    hints:
+      - The scroll in the alcove looks important.
+      - Sun, mountain, wave... read it from top to bottom.
+    reward:
+      items:
+        act1_rusty_key: 1
+
+  # Use an item from the inventory (several items = use them together).
+  act1_door_lock:
+    type: items
+    title: The locked door
+    prompt: A heavy lock keeps the door shut.
+    requires: [act1_rusty_key]
+    consume: true
+    hints:
+      - Something in this room was made for this lock.

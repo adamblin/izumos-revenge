@@ -1,0 +1,3 @@
+# A screen = one background + the hotspots (buttons) that can be clicked on it.
+# Example: see acts/act1-day1/config/screens.yaml
+screens: {}

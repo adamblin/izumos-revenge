@@ -85,7 +85,7 @@ function parseZone(
 
 /**
  * Validates the merged "worldMap" game config section (global map.yaml + every
- * chapter's map.yaml). Fails at startup with a clear message instead of mid-game.
+ * act's map.yaml). Fails at startup with a clear message instead of mid-game.
  */
 export function parseWorldMapConfig(raw: unknown): WorldMapDefinition {
   if (!isObject(raw)) {

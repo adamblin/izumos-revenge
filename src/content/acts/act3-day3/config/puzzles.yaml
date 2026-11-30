@@ -1,0 +1,3 @@
+# Puzzles of this act (see docs/GUIA_CONTENIDO.md, "Puzzles").
+# Open one from a script with: if (solve_puzzle act3_something):
+puzzles: {}

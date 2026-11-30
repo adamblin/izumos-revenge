@@ -9,8 +9,8 @@ const LOCATION_ARG = [{ name: "locationId", type: "string" as const }];
 
 /**
  * Narrat script usage:
- *   mark_visited ch01_room          -> command, changes state
- *   if (visited? ch01_room):        -> query, returns true/false
+ *   mark_visited act1_room          -> command, changes state
+ *   if (visited? act1_room):        -> query, returns true/false
  */
 export function createVisitCommands(
   visits: VisitRegistry,

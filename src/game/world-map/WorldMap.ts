@@ -42,7 +42,7 @@ export class UnknownZoneError extends Error {
   constructor(zoneId: string, validIds: readonly string[]) {
     super(
       `Map zone "${zoneId}" doesn't exist. Defined zones: ${validIds.join(", ") || "(none)"}. ` +
-        `Zones are declared in each chapter's config/map.yaml.`,
+        `Zones are declared in each act's config/map.yaml.`,
     );
     this.name = "UnknownZoneError";
   }

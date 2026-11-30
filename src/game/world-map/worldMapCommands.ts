@@ -19,9 +19,9 @@ const ZONE_ARG = [{ name: "zoneId", type: "string" as const }];
 
 /**
  * Narrat script usage:
- *   unlock_zone ch01_shrine          -> command: unlocks a zone (announces it the first time)
- *   if (zone_unlocked? ch01_shrine): -> query: true/false
- *   set_current_zone ch01_room       -> command: "you are here" marker (also unlocks it)
+ *   unlock_zone act1_shrine          -> command: unlocks a zone (announces it the first time)
+ *   if (zone_unlocked? act1_shrine): -> query: true/false
+ *   set_current_zone act1_room       -> command: "you are here" marker (also unlocks it)
  *   open_map                         -> command: opens the map, as the menu button does
  */
 export function createWorldMapCommands(

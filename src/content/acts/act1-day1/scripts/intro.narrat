@@ -1,0 +1,9 @@
+// Act 1 entry point = day 1 (called from global/scripts/main.narrat).
+act1_start:
+  start_act 1
+  set_screen act1_room
+  set_current_zone act1_room
+  "Darkness. Then, slowly, a room takes shape."
+  talk izumo idle "Where... am I?"
+  start_quest act1_escape
+  jump act1_room_enter

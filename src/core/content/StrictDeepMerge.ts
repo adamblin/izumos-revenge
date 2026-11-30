@@ -5,7 +5,7 @@ export class ConfigConflictError extends Error {
   constructor(path: string, firstFile: string, secondFile: string) {
     super(
       `Config conflict: "${path}" is defined in both "${firstFile}" and "${secondFile}". ` +
-        `IDs must be unique across the whole game (prefix them with the chapter, e.g. ch01_).`,
+        `IDs must be unique across the whole game (prefix them with the act, e.g. act1_).`,
     );
     this.name = "ConfigConflictError";
   }

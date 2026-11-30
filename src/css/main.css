@@ -799,3 +799,544 @@
     animation: none;
   }
 }
+
+/* ---------- Acts: title card of start_act and day badge (src/game/acts) ---------- */
+
+/* Like the title of a print: ink sheet with the act in vermilion and the day in paper */
+#narrat .act-card {
+  position: fixed;
+  inset: 0;
+  z-index: 1100; /* above the item reveal card */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--washi);
+  background:
+    var(--washi-texture),
+    radial-gradient(circle at 50% 45%, #3a302a 0%, var(--sumi) 70%);
+  cursor: pointer;
+  animation: act-card-in 0.8s ease-out both;
+}
+
+#narrat .act-card--leaving {
+  animation: act-card-out 0.6s ease-in both;
+}
+
+#narrat .act-card__act {
+  padding: 0.1em 0.9em;
+  font-family: var(--font-header);
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  color: var(--washi);
+  background: var(--shu);
+  border: 2px solid var(--washi);
+}
+
+#narrat .act-card__day {
+  font-family: var(--font-header);
+  font-size: 5rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+#narrat .act-card__title {
+  max-width: 80%;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--washi-deep);
+}
+
+#narrat .act-card__hint {
+  position: absolute;
+  bottom: 8%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: rgba(239, 228, 204, 0.55);
+}
+
+/* Cartouche in the top-left corner with the current day */
+#narrat .day-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 50;
+  padding: 0.15em 0.8em;
+  font-family: var(--font-header);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: var(--sumi);
+  background: var(--washi-paper);
+  border: 2px solid var(--sumi);
+  border-left: 8px solid var(--shu);
+  box-shadow: 3px 3px 0 var(--sumi-soft);
+  pointer-events: none;
+}
+
+#narrat .day-badge[hidden] {
+  display: none;
+}
+
+@keyframes act-card-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes act-card-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #narrat .act-card,
+  #narrat .act-card--leaving {
+    animation-duration: 0.01s;
+  }
+}
+
+/* Nightfall between days (start_act / end_day): an ukiyo-e landscape going from day to night.
+   Every movement is driven from DomActViews.ts; this only sets the scene. */
+#narrat .nightfall {
+  position: fixed;
+  inset: 0;
+  z-index: 1090; /* below the act card, which fades in over it */
+  overflow: hidden;
+  cursor: pointer;
+  --night-ink: #0e1628;
+}
+
+#narrat .nightfall__sky,
+#narrat .nightfall__stars,
+#narrat .nightfall__land {
+  position: absolute;
+  inset: 0;
+}
+
+/* Bokashi: the only gradient of the style, from the top down */
+#narrat .nightfall__sky--day {
+  background:
+    var(--washi-texture),
+    linear-gradient(180deg, var(--bero-ai-light) 0%, var(--washi) 62%);
+}
+
+#narrat .nightfall__sky--dusk {
+  opacity: 0;
+  background:
+    var(--washi-texture),
+    linear-gradient(
+      180deg,
+      var(--bero-ai) 0%,
+      #8a4a5a 30%,
+      var(--shu) 52%,
+      var(--kincha) 66%
+    );
+}
+
+#narrat .nightfall__sky--night {
+  opacity: 0;
+  background:
+    var(--washi-texture),
+    linear-gradient(180deg, var(--night-ink) 0%, var(--bero-ai) 70%);
+}
+
+#narrat .nightfall__stars {
+  opacity: 0;
+  /* Prime-sized tiles so the stars don't line up in a grid */
+  background:
+    radial-gradient(circle, var(--washi) 0 1.5px, transparent 2px) 13px 29px /
+      211px 157px,
+    radial-gradient(circle, var(--washi) 0 1px, transparent 1.5px) 71px 5px /
+      127px 109px,
+    radial-gradient(circle, var(--washi-deep) 0 1px, transparent 1.5px) 101px
+      61px / 331px 241px,
+    radial-gradient(circle, var(--washi) 0 2px, transparent 2.5px) 197px 83px /
+      457px 293px,
+    radial-gradient(circle, var(--washi-deep) 0 1.2px, transparent 1.7px) 37px
+      131px / 173px 227px;
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 70%);
+}
+
+#narrat .nightfall__sun {
+  position: absolute;
+  top: 18vh;
+  left: 30%;
+  width: 18vh;
+  height: 18vh;
+  border-radius: 50%;
+  background: var(--shu);
+}
+
+#narrat .nightfall__moon {
+  position: absolute;
+  top: 12vh;
+  right: 22%;
+  width: 12vh;
+  height: 12vh;
+  border-radius: 50%;
+  opacity: 0;
+  background: var(--washi);
+  box-shadow:
+    0 0 0 2px var(--sumi),
+    0 0 40px 6px rgba(239, 228, 204, 0.35);
+}
+
+#narrat .nightfall__hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#narrat .nightfall__hills path {
+  stroke: var(--sumi);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+#narrat .nightfall__fuji {
+  fill: var(--bero-ai);
+}
+
+#narrat .nightfall__snow {
+  fill: var(--washi);
+}
+
+#narrat .nightfall__hills .nightfall__plain {
+  fill: var(--washi-deep);
+  stroke: none;
+}
+
+#narrat .nightfall__range {
+  fill: var(--bero-ai-light);
+}
+
+#narrat .nightfall__near {
+  fill: var(--matsuba);
+}
+
+/* Kasumi: horizontal bands of paper-coloured mist between the planes */
+#narrat .nightfall__mist {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 4.5vh;
+  border-radius: 999px;
+  background: var(--washi);
+  opacity: 0.85;
+  box-shadow: 0 0 0 2px var(--sumi);
+}
+
+#narrat .nightfall__mist--far {
+  top: 68%;
+  width: 55%;
+  left: 4%;
+}
+
+#narrat .nightfall__mist--near {
+  top: 79%;
+  width: 50%;
+  left: 52%;
+}
+
+#narrat .nightfall__text {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  font-family: var(--font-header);
+  font-size: 2.6rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--washi);
+  text-shadow: 0 2px 0 var(--sumi);
+}
+
+#narrat .nightfall__hint {
+  position: absolute;
+  bottom: 4%;
+  right: 3%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: rgba(239, 228, 204, 0.75);
+  text-shadow: 0 1px 0 var(--sumi);
+}
+
+/* ---------- Puzzles: window opened by solve_puzzle (src/game/puzzles) ---------- */
+
+#narrat .puzzle {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(34, 28, 24, 0.6);
+  animation: puzzle-in 0.25s ease-out both;
+}
+
+#narrat .puzzle--leaving {
+  animation: puzzle-out 0.25s ease-in both;
+}
+
+#narrat .puzzle__panel {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.4rem 1.6rem;
+  font-family: var(--font-body);
+  color: var(--sumi);
+  background: var(--washi-paper);
+  box-shadow:
+    var(--ink-frame),
+    8px 8px 0 7px rgba(34, 28, 24, 0.35);
+}
+
+#narrat .puzzle__panel--wrong {
+  animation: puzzle-shake 0.4s ease-in-out;
+}
+
+#narrat .puzzle__title {
+  margin: 0;
+  font-family: var(--font-header);
+  font-size: 1.6rem;
+  font-weight: normal;
+  color: var(--shu);
+}
+
+#narrat .puzzle__prompt,
+#narrat .puzzle__instructions,
+#narrat .puzzle__empty {
+  margin: 0;
+}
+
+#narrat .puzzle__empty {
+  font-style: italic;
+  color: var(--sumi-soft);
+}
+
+/* Free answer: a line of ink to write on */
+#narrat .puzzle__answer {
+  padding: 0.5em 0.7em;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--sumi);
+  background: var(--washi);
+  border: 2px solid var(--sumi);
+  border-radius: 0;
+}
+
+#narrat .puzzle__answer:focus {
+  outline: 2px solid var(--shu);
+  outline-offset: 2px;
+}
+
+/* Combination lock: lacquer-red wheels with the symbols in paper */
+#narrat .puzzle__dials {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.4rem 0;
+}
+
+#narrat .puzzle__dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#narrat .puzzle__dial-face {
+  width: 4.2rem;
+  height: 4.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--washi);
+  background: linear-gradient(
+    180deg,
+    #7d241b 0%,
+    var(--shu) 35%,
+    var(--shu) 65%,
+    #7d241b 100%
+  );
+  border: 3px solid var(--sumi);
+  box-shadow: inset 0 0 0 2px var(--kincha);
+  cursor: ns-resize;
+  user-select: none;
+}
+
+#narrat .puzzle__dial-face:focus-visible {
+  outline: 3px solid var(--bero-ai);
+  outline-offset: 3px;
+}
+
+#narrat .puzzle__dial-step {
+  width: 4.2rem;
+  padding: 0.1rem 0;
+  font-size: 0.9rem;
+  color: var(--sumi);
+  background: var(--washi-deep);
+  border: 2px solid var(--sumi);
+  cursor: pointer;
+}
+
+#narrat .puzzle__dial-step:hover {
+  color: var(--washi);
+  background: var(--bero-ai);
+}
+
+/* Use items: the inventory as paper tiles */
+#narrat .puzzle__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.6rem;
+}
+
+#narrat .puzzle__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.4rem;
+  font-family: var(--font-body);
+  color: var(--sumi);
+  background: var(--washi);
+  border: 2px solid var(--sumi-soft);
+  cursor: pointer;
+}
+
+#narrat .puzzle__item img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+#narrat .puzzle__item:hover,
+#narrat .puzzle__item:focus-visible {
+  border-color: var(--sumi);
+  outline: none;
+}
+
+#narrat .puzzle__item--selected {
+  border-color: var(--shu);
+  box-shadow:
+    0 0 0 2px var(--shu),
+    0 0 10px var(--shu);
+}
+
+#narrat .puzzle__feedback {
+  min-height: 1.4em;
+  margin: 0;
+  font-family: var(--font-header);
+  color: var(--shu);
+}
+
+#narrat .puzzle__hints {
+  margin: 0;
+  padding-left: 1.4rem;
+  color: var(--bero-ai);
+}
+
+#narrat .puzzle__hints:empty {
+  display: none;
+}
+
+#narrat .puzzle__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+#narrat .puzzle__actions .nrt-button {
+  padding: 0.3em 1.1em;
+  font-size: 1.1rem;
+}
+
+#narrat .puzzle__hint {
+  margin-right: auto;
+}
+
+#narrat .puzzle__actions .nrt-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#narrat .puzzle--solved .puzzle__panel {
+  box-shadow:
+    var(--ink-frame),
+    0 0 40px 10px rgba(184, 56, 42, 0.45);
+}
+
+#narrat .puzzle--solved .puzzle__dial-face {
+  animation: puzzle-dial-click 0.5s ease-out both;
+}
+
+@keyframes puzzle-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes puzzle-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes puzzle-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes puzzle-dial-click {
+  50% {
+    color: var(--kincha);
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #narrat .puzzle,
+  #narrat .puzzle--leaving,
+  #narrat .puzzle__panel--wrong,
+  #narrat .puzzle--solved .puzzle__dial-face {
+    animation: none;
+  }
+}

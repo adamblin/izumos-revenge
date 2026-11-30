@@ -1,0 +1,16 @@
+// Labels run when the player travels from the world map (config/map.yaml, "action").
+// Each one sets the scene and hands control back to the player, like an *_enter label.
+
+act1_travel_room:
+  set_screen act1_room
+  jump act1_room_enter
+
+// PLACEHOLDER: replace with the real shrine scene once it exists
+act1_travel_shrine:
+  set_screen default
+  "The shrine is silent. (Scene not written yet.)"
+
+// PLACEHOLDER: replace with the real streets scene once it exists
+act1_travel_streets:
+  set_screen default
+  "The streets are empty. (Scene not written yet.)"
