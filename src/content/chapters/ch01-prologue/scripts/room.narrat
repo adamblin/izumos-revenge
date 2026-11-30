@@ -42,11 +42,15 @@ ch01_play_konpira:
   if (konpira_fune easy):
     set data.ch01_konpira_won true
     talk izumo idle "The hand falters, and fades into the paper."
+    talk izumo idle "Behind the scroll there's a drawing of a shrine. I know where that is now."
+    unlock_zone ch01_shrine
   else:
     talk izumo idle "Too slow. The hand is still waiting."
 
 ch01_end:
   talk izumo idle "It opens!"
   complete_quest ch01_escape
+  unlock_zone ch01_streets
   set_screen default
   "End of the prologue."
+  open_map

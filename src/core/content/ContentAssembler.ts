@@ -1,10 +1,14 @@
 import type { ModuleConfigInput, NarratScript } from "narrat";
 import type { ConfigKey, ContentModule, NarratYaml } from "./ContentModule";
-import type { ConfigMergeStrategy } from "./ConfigMergeStrategy";
+import type { ConfigMergeStrategy, PlainObject } from "./ConfigMergeStrategy";
+
+/** Merged game-specific sections, keyed by section name (see ContentModule.gameConfig). */
+export type GameConfig = Readonly<Record<string, PlainObject>>;
 
 export interface AssembledContent {
   scripts: NarratScript[];
   config: ModuleConfigInput;
+  gameConfig: GameConfig;
 }
 
 const REQUIRED_SECTIONS: readonly ConfigKey[] = ["common", "screens"];
@@ -18,7 +22,24 @@ export class ContentAssembler {
     return {
       scripts: modules.flatMap((module) => module.scripts ?? []),
       config: this.assembleConfig(modules),
+      gameConfig: this.assembleGameConfig(modules),
     };
+  }
+
+  private assembleGameConfig(modules: readonly ContentModule[]): GameConfig {
+    const grouped = new Map<string, NarratYaml[]>();
+    for (const module of modules) {
+      for (const [section, fragments] of Object.entries(
+        module.gameConfig ?? {},
+      )) {
+        grouped.set(section, [...(grouped.get(section) ?? []), ...fragments]);
+      }
+    }
+    const result: Record<string, PlainObject> = {};
+    for (const [section, fragments] of grouped) {
+      result[section] = this.mergeStrategy.merge(section, fragments);
+    }
+    return result;
   }
 
   private assertUniqueIds(modules: readonly ContentModule[]): void {

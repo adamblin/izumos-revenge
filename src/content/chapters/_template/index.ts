@@ -4,6 +4,7 @@ import { defineContentModule } from "@/core/content/ContentModule";
 import audio from "./config/audio.yaml";
 import buttons from "./config/buttons.yaml";
 import items from "./config/items.yaml";
+import map from "./config/map.yaml";
 import quests from "./config/quests.yaml";
 import screens from "./config/screens.yaml";
 import start from "./scripts/start.narrat";
@@ -18,5 +19,8 @@ export default defineContentModule({
     items: [items],
     quests: [quests],
     screens: [screens],
+  },
+  gameConfig: {
+    worldMap: [map],
   },
 });

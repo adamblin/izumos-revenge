@@ -4,6 +4,7 @@ import common from "./config/common.yaml";
 import fonts from "./config/fonts.yaml";
 import items from "./config/items.yaml";
 import localization from "./config/localization.yaml";
+import map from "./config/map.yaml";
 import quests from "./config/quests.yaml";
 import screens from "./config/screens.yaml";
 import skillChecks from "./config/skillchecks.yaml";
@@ -26,5 +27,8 @@ export default defineContentModule({
     skillChecks: [skillChecks],
     skills: [skills],
     tooltips: [tooltips],
+  },
+  gameConfig: {
+    worldMap: [map],
   },
 });

@@ -1,0 +1,9 @@
+# Zones of the world map for this chapter (see docs/GUIA_CONTENIDO.md, "Mapa del mundo").
+# Example:
+#   chXX_harbour:
+#     name: Harbour
+#     description: Boats and fishermen.
+#     lockedHint: Ask around town about the sea.
+#     position: { left: 640, top: 360 }
+#     action: chXX_harbour_enter
+zones: {}

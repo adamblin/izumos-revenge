@@ -58,6 +58,7 @@ src/content/
         │   ├── buttons.yaml  ← hotspots clicables
         │   ├── items.yaml    ← objetos del capítulo
         │   ├── quests.yaml   ← misiones del capítulo
+        │   ├── map.yaml      ← zonas del mapa del mundo de este capítulo
         │   └── audio.yaml    ← música y sonidos del capítulo
         └── scripts/
             ├── intro.narrat
@@ -78,6 +79,7 @@ public/                       ← archivos que el juego carga tal cual
 | Añadir un personaje | `characters/<id>.yaml` + `characters/index.ts` + retratos en `public/img/characters/<id>/` |
 | Añadir un objeto | `config/items.yaml` + icono en `public/img/items/chXX/` |
 | Añadir una misión | `config/quests.yaml` |
+| Añadir una zona al mapa | `config/map.yaml` del capítulo + `unlock_zone` en el script (ver [7.6](#76-mapa-del-mundo)) |
 | Añadir música | archivo en `public/audio/` + `config/audio.yaml` |
 | Cambiar el título del juego o la velocidad del texto | `global/config/common.yaml` |
 
@@ -380,6 +382,61 @@ Crea un hotspot de salida cuya `action` sea la etiqueta de entrada de la otra es
     action: ch02_town_enter
 ```
 
+### 7.6 Mapa del mundo
+
+En la barra de menú del juego hay un botón **Map** que abre el mapa. Cada **zona** es un sello sobre el mapa:
+
+| Sello | Estado | Qué ve el jugador |
+|---|---|---|
+| Tinta gris, nombre `???` | bloqueada | La pista `lockedHint` para desbloquearla |
+| Bermellón que late | desbloqueada | Nombre, descripción y botón **Travel** |
+| Bermellón con aro azul | zona actual | "You are here" |
+
+Cuando se desbloquea una zona aparece un aviso, el botón **Map** muestra un punto rojo y la zona lleva la etiqueta **New** hasta que el jugador abre el mapa. Solo se puede viajar cuando no hay ningún diálogo en curso (igual que con los hotspots).
+
+**1. Declarar las zonas** en `config/map.yaml` del capítulo (y que el `index.ts` del capítulo lo incluya en `gameConfig: { worldMap: [map] }`; la plantilla ya lo trae):
+
+```yaml
+zones:
+  ch02_harbour:
+    name: Harbour
+    description: Boats and fishermen.          # opcional
+    lockedHint: Ask around town about the sea. # opcional: pista mientras está bloqueada
+    position: { left: 640, top: 360 }          # centro del sello, en píxeles del mapa 1280 × 720
+    action: ch02_harbour_enter                 # etiqueta que se ejecuta al viajar
+    unlocked: true                             # opcional: solo si se conoce desde el principio
+```
+
+La imagen del mapa se cambia en `src/content/global/config/map.yaml` (`background`). Si el mapa no mide 1280 × 720, añade allí `size: { width: ..., height: ... }`.
+
+**2. Desbloquear la zona** desde el script, como premio al resolver un puzzle o ganar un minijuego:
+
+```narrat
+ch02_play_konpira:
+  if (konpira_fune normal):
+    talk izumo idle "He ganado. Ahora sé dónde está el puerto."
+    unlock_zone ch02_harbour
+```
+
+| Comando | Qué hace |
+|---|---|
+| `unlock_zone ch02_harbour` | Desbloquea la zona y muestra el aviso (solo la primera vez). |
+| `if (zone_unlocked? ch02_harbour):` | Consulta si ya está desbloqueada. |
+| `set_current_zone ch02_harbour` | Marca "estás aquí" (también la desbloquea). Ponlo al entrar en una zona por historia, sin pasar por el mapa. |
+| `open_map` | Abre el mapa, por ejemplo al terminar un capítulo para que el jugador elija adónde ir. |
+
+**3. Escribir la etiqueta de llegada** (`action`). Al viajar se cierra el mapa y se salta a esa etiqueta; lo normal es que cambie de escena y devuelva el control al jugador:
+
+```narrat
+ch02_travel_harbour:
+  set_screen ch02_harbour
+  jump ch02_harbour_enter
+```
+
+El estado del mapa (zonas desbloqueadas y actual) se guarda con la partida. Hay un ejemplo completo en `ch01-prologue`: `config/map.yaml`, `scripts/map.narrat`, y los `unlock_zone` de `room.narrat` (ganar al Konpira desbloquea el santuario; salir de la habitación, las calles).
+
+> Los textos de la interfaz del mapa ("Map", "Travel", "You are here"...) están en `src/game/world-map/worldMapTexts.ts`.
+
 ---
 
 ## 8. Objetos e inventario
@@ -506,6 +563,8 @@ Abre la consola del navegador (**F12 → Console**) cuando algo no funcione. En 
 | `Unknown command xxx` | Comando mal escrito o falta un `talk` delante | Revisa la ortografía; las líneas de personaje empiezan por `talk` |
 | `Wrong double indentation` / `Can't detect indentation level` | Sangría incorrecta | Usa siempre 2 espacios, sin tabuladores |
 | `Button X doesn't exist in the config` | `set_button` con un ID que no está en `buttons.yaml` | Revisa el ID |
+| `Map zone "X" doesn't exist` | `unlock_zone` u otro comando de mapa con un ID que no está en ningún `map.yaml` | Revisa el ID o el `gameConfig` del capítulo |
+| `worldMap config: zone "X" needs ...` | A una zona le falta `name`, `action` o `position`, o está fuera del mapa | Completa la zona en `map.yaml` |
 | Imagen que no aparece (404 en consola) | Ruta mal escrita o con `public/` | Ruta relativa a `public/`, respeta mayúsculas |
 | El hotspot no está donde debería | El fondo no mide 1280 × 720 | Reescala el fondo o recalcula coordenadas |
 | Cambié un `.yaml` y no pasa nada | Los `.yaml` no se recargan en caliente | Pulsa F5 |
@@ -548,6 +607,13 @@ src/
 │   │   └── VisitsPlugin.ts          adaptador que lo registra en Narrat
 │   ├── dialog/                      cuadro de diálogo de una sola línea
 │   ├── item-reveal/                 tarjeta al obtener un objeto
+│   ├── world-map/                   mapa del mundo (botón Map del menú)
+│   │   ├── WorldMap.ts              dominio puro: zonas desbloqueadas, actual y no vistas
+│   │   ├── worldMapConfig.ts        valida la sección worldMap de los map.yaml
+│   │   ├── worldMapCommands.ts      unlock_zone, zone_unlocked?, set_current_zone, open_map
+│   │   ├── worldMapStore.ts         persistencia en partidas guardadas
+│   │   ├── WorldMapTab.ts           ventana del mapa (componente Vue, depende de la interfaz Traveler)
+│   │   └── WorldMapPlugin.ts        adaptador: botón de menú, comandos y viaje con jumpToLabel
 │   └── konpira/                     minijuego Konpira Fune Fune
 │       ├── KonpiraMatch.ts          reglas puras, sin tiempo ni pantalla
 │       ├── KonpiraOpponent.ts       rival; KonpiraDifficulty.ts, sus parámetros
@@ -590,3 +656,7 @@ Usa `game/visits/` como plantilla:
 ### 13.3 Añadir una sección de configuración nueva a un módulo
 
 Cualquier clave de `ModuleConfigInput` de Narrat (`achievements`, `skills`, `choices`...) puede repartirse entre varios módulos: añade la clave al objeto `config` del módulo con un array de `.yaml`. Reglas de fusión de `StrictDeepMerge`: los objetos se fusionan por clave, los arrays se concatenan y un mismo valor definido dos veces es un error.
+
+### 13.4 Configuración propia de una mecánica (`gameConfig`)
+
+Si una mecánica necesita datos que Narrat no entiende (como las zonas del mapa), el módulo los declara en `gameConfig: { <seccion>: [yaml...] }`. `ContentAssembler` los fusiona con las mismas reglas y `bootstrap` se los pasa a `createPlugins(gameConfig)`, que los valida (p. ej. `parseWorldMapConfig`) e inyecta en el plugin. Así el contenido sigue sin importarse desde el código del juego.

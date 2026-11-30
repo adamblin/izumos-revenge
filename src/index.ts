@@ -13,6 +13,6 @@ window.addEventListener("load", () => {
     defaultLanguage: "en",
     translations: strings,
     modules: contentModules,
-    plugins: createPlugins(),
+    createPlugins,
   });
 });

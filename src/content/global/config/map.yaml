@@ -1,0 +1,4 @@
+# World map: opened with the "Map" button of the in-game menu (src/game/world-map).
+# The zones are declared in each chapter's config/map.yaml, never here.
+background: img/backgrounds/map.webp
+zones: {}

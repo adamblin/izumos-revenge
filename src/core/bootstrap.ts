@@ -1,5 +1,5 @@
 import { registerPlugin, startApp, type NarratPluginObject } from "narrat";
-import { ContentAssembler } from "./content/ContentAssembler";
+import { ContentAssembler, type GameConfig } from "./content/ContentAssembler";
 import type { ContentModule } from "./content/ContentModule";
 import { StrictDeepMerge } from "./content/StrictDeepMerge";
 
@@ -8,16 +8,19 @@ export interface GameManifest {
   defaultLanguage: string;
   translations: Record<string, unknown>;
   modules: readonly ContentModule[];
-  plugins: readonly NarratPluginObject<unknown>[];
+  /** Receives the merged game-specific config sections (see ContentModule.gameConfig). */
+  createPlugins: (gameConfig: GameConfig) => NarratPluginObject<unknown>[];
 }
 
 /** Single entry point that wires content and plugins into narrat. */
 export function bootstrap(manifest: GameManifest): void {
-  const { scripts, config } = new ContentAssembler(
+  const { scripts, config, gameConfig } = new ContentAssembler(
     new StrictDeepMerge(),
   ).assemble(manifest.modules);
 
-  manifest.plugins.forEach((plugin) => registerPlugin(plugin));
+  manifest
+    .createPlugins(gameConfig)
+    .forEach((plugin) => registerPlugin(plugin));
 
   startApp({
     debug: manifest.debug,

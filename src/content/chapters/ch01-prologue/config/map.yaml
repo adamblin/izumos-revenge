@@ -1,0 +1,23 @@
+# Zones of the world map for this chapter (see docs/GUIA_CONTENIDO.md, "Mapa del mundo").
+# position = centre of the seal, in pixels of the 1280x720 map background.
+# action   = narrat label run when the player travels there.
+# unlocked = true only for zones known from the start; the rest use unlock_zone.
+zones:
+  ch01_room:
+    name: Izumo's room
+    description: The room where Izumo woke up.
+    position: { left: 1090, top: 340 }
+    action: ch01_travel_room
+    unlocked: true
+  ch01_shrine:
+    name: Shrine of the pale hand
+    description: The shrine drawn behind the scroll.
+    lockedHint: Something in Izumo's room is waiting for a game.
+    position: { left: 690, top: 330 }
+    action: ch01_travel_shrine
+  ch01_streets:
+    name: The streets
+    description: Outside, at last.
+    lockedHint: Find a way out of the room.
+    position: { left: 320, top: 560 }
+    action: ch01_travel_streets

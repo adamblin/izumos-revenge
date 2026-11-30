@@ -11,6 +11,14 @@ export type ConfigKey = keyof ModuleConfigInput;
 export type ConfigFragments = Partial<Record<ConfigKey, readonly NarratYaml[]>>;
 
 /**
+ * Config sections read by the game's own mechanics (src/game), not by narrat
+ * (e.g. "worldMap"). Merged with the same rules as narrat's sections.
+ */
+export type GameConfigFragments = Readonly<
+  Record<string, readonly NarratYaml[]>
+>;
+
+/**
  * A self-contained piece of game content (the global setup, the cast, a chapter...).
  * Modules never reference each other in code: they are only combined by the ContentAssembler.
  */
@@ -18,6 +26,7 @@ export interface ContentModule {
   readonly id: string;
   readonly scripts?: readonly NarratScript[];
   readonly config?: ConfigFragments;
+  readonly gameConfig?: GameConfigFragments;
 }
 
 /** Typed factory so every module declaration gets autocompletion and validation. */

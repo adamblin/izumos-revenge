@@ -584,3 +584,218 @@
   font-size: 0.9rem;
   border: 1.5px solid currentColor;
 }
+
+/* ---------- World map: "Map" window of the in-game menu (src/game/world-map) ---------- */
+
+/*
+ * Unlocked zones are vermilion seals (vermilion = interactive), locked ones are
+ * faded ink seals, and the current zone gets a Prussian-blue ring.
+ */
+#narrat .world-map {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+}
+
+#narrat .world-map__board {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 100%;
+  max-height: calc(90vh - 9rem);
+  margin: 0 auto;
+  box-shadow: var(--ink-frame);
+  overflow: hidden;
+  user-select: none;
+}
+
+#narrat .world-map__background {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* tone the art towards paper so it sits with the rest of the UI */
+  filter: sepia(0.25) saturate(0.85);
+}
+
+#narrat .world-map__zone {
+  --seal-size: 34px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, calc(var(--seal-size) / -2));
+}
+
+#narrat .world-map__seal {
+  width: var(--seal-size);
+  height: var(--seal-size);
+  border-radius: 50%;
+  background: var(--shu);
+  box-shadow:
+    0 0 0 3px var(--washi),
+    0 0 0 5px var(--sumi),
+    3px 4px 0 5px var(--sumi-soft);
+  transition: transform 0.15s;
+}
+
+#narrat .world-map__name {
+  padding: 0.05em 0.6em;
+  font-family: var(--font-header);
+  font-size: 1rem;
+  white-space: nowrap;
+  color: var(--sumi);
+  background: var(--washi);
+  border: 2px solid var(--sumi);
+}
+
+#narrat .world-map__zone:hover .world-map__seal,
+#narrat .world-map__zone:focus-visible .world-map__seal {
+  transform: scale(1.15);
+}
+
+#narrat .world-map__zone:focus-visible {
+  outline: none;
+}
+
+#narrat .world-map__zone:focus-visible .world-map__name,
+#narrat .world-map__zone--selected .world-map__name {
+  color: var(--washi);
+  background: var(--shu);
+}
+
+#narrat .world-map__zone--unlocked .world-map__seal {
+  animation: world-map-breathe 2.4s ease-in-out infinite;
+}
+
+#narrat .world-map__zone--current .world-map__seal {
+  background: radial-gradient(
+    circle,
+    var(--shu) 0 40%,
+    var(--washi) 40% 52%,
+    var(--bero-ai) 52%
+  );
+}
+
+#narrat .world-map__zone--locked .world-map__seal {
+  background: var(--sumi);
+  opacity: 0.75;
+}
+
+#narrat .world-map__zone--locked .world-map__name {
+  color: var(--sumi-soft);
+}
+
+#narrat .world-map__badge {
+  position: absolute;
+  top: -0.9rem;
+  left: calc(50% + var(--seal-size) / 2 - 0.4rem);
+  padding: 0 0.4em;
+  font-family: var(--font-header);
+  font-size: 0.8rem;
+  color: var(--washi);
+  background: var(--shu);
+  border: 2px solid var(--sumi);
+}
+
+#narrat .world-map__card {
+  flex: 0 0 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-body);
+  color: var(--sumi);
+  background: var(--washi-paper);
+  border: 2px solid var(--sumi);
+}
+
+#narrat .world-map__title {
+  margin: 0;
+  font-family: var(--font-header);
+  font-size: 1.4rem;
+  font-weight: normal;
+  color: var(--shu);
+}
+
+#narrat .world-map__card--locked .world-map__title {
+  color: var(--sumi-soft);
+}
+
+#narrat .world-map__text,
+#narrat .world-map__busy,
+#narrat .world-map__here {
+  margin: 0;
+}
+
+#narrat .world-map__here {
+  font-family: var(--font-header);
+  color: var(--bero-ai);
+}
+
+#narrat .world-map__busy {
+  font-size: 0.9rem;
+  color: var(--sumi-soft);
+}
+
+#narrat .world-map__travel {
+  align-self: flex-start;
+  padding: 0.3em 1.2em;
+  font-size: 1.2rem;
+}
+
+#narrat .world-map__travel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Menu bar button: vermilion dot while there are newly unlocked zones */
+#narrat .world-map-menu-button--news {
+  position: relative;
+}
+
+#narrat .world-map-menu-button--news::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--shu);
+  box-shadow: 0 0 0 2px var(--sumi);
+}
+
+@keyframes world-map-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px var(--shu));
+  }
+  50% {
+    filter: drop-shadow(0 0 9px var(--shu));
+  }
+}
+
+@media (max-width: 900px) {
+  #narrat .world-map {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #narrat .world-map__card {
+    flex-basis: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #narrat .world-map__zone--unlocked .world-map__seal {
+    animation: none;
+  }
+}
