@@ -1,0 +1,21 @@
+# Itakura. Portraits (talk itakura <pose> "...") are his facial expressions;
+# his full-body and bust figures (show_character) are declared in stage.yaml.
+characters:
+  itakura:
+    name: Itakura
+    style:
+      color: "#7a3b52" # plum, like his robes; readable on paper
+    sprites:
+      idle: itakura/retratos/neutral.png
+      neutral: itakura/retratos/neutral.png
+      ceno: itakura/retratos/ceno.png
+      desden: itakura/retratos/desden.png
+      desden_2: itakura/retratos/desden_2.png
+      enfadado: itakura/retratos/enfadado.png
+      gritando: itakura/retratos/gritando.png
+      gritando_3: itakura/retratos/gritando_3.png
+      ojos_cerrados: itakura/retratos/ojos_cerrados.png
+      pensativo: itakura/retratos/pensativo.png
+      pensativo_2: itakura/retratos/pensativo_2.png
+      pensativo_3: itakura/retratos/pensativo_3.png
+      receloso: itakura/retratos/receloso.png

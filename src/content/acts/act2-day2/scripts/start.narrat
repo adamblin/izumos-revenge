@@ -2,8 +2,49 @@
 // start_act shows the "Act II · Day 2" title card and updates the day badge.
 act2_start:
   start_act 2
-  set_screen default
-  // PLACEHOLDER: replace with the real opening of day 2
-  "The second day begins. (Act 2 not written yet.)"
+  set_screen act2_samurai_room
+  set_current_zone act2_samurai_room
+  // PLACEHOLDER: test scene to see Itakura in the game (portraits + figures).
+  // Replace with the real opening of day 2.
+  "A guard leads Izumo into a quiet room. A man waits with his back to the door."
+  show_character itakura espalda center
+  talk itakura ojos_cerrados "So you came."
+  show_character itakura brazos_cruzados right
+  talk itakura receloso "Izumo. I expected someone... taller."
+  talk izumo idle "Who are you?"
+  show_character itakura abanico right
+  talk itakura desden "Itakura. Remember the name."
+  talk itakura pensativo "Yesterday you escaped a locked room. Impressive, for a guest."
+  show_character itakura principal center
+  talk itakura enfadado "But this house has many more locks than that one."
+  show_character itakura senalando center
+  talk itakura gritando "Guards!"
+  // Itakura stays in this room from now on; clicking him runs act2_hotspot_itakura
+  show_character itakura brazos_cruzados right act2_hotspot_itakura
+  // jump (not just carrying on) so saves made from here on start after the scene
+  jump act2_free_roam
+
+act2_free_roam:
+  "(Act 2 not written yet.)"
   open_map
   // When the act is written, end it with: jump act3_start
+
+// Arriving from the world map: Itakura is drawn by himself, because he lives in this room
+act2_travel_samurai_room:
+  set_screen act2_samurai_room
+  if (visited? act2_samurai_room):
+    talk izumo idle "Itakura's room again."
+  else:
+    talk izumo idle "Back to Itakura."
+  mark_visited act2_samurai_room
+
+// PLACEHOLDER: what Itakura says when clicked. Replace with the real conversation.
+act2_hotspot_itakura:
+  choice:
+    talk itakura receloso "Still here?"
+    "Who are you, really?":
+      talk itakura pensativo "Someone who remembers your family name."
+    "Let me go.":
+      talk itakura desden "The door is open. The question is where you think you can go."
+    "Nothing.":
+      talk itakura ojos_cerrados "Then don't waste my time."

@@ -1340,3 +1340,33 @@
     animation: none;
   }
 }
+
+/* ---------- Characters ---------- */
+
+/* Portraits come in different shapes: fill the square box and keep the face in view */
+#narrat .dialog-picture img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Figures on the scene (show_character, src/game/stage): fade in and out */
+#narrat .viewport-object.stage-figure {
+  transition: opacity 0.35s ease;
+  filter: drop-shadow(0 6px 10px rgba(34, 28, 24, 0.45));
+}
+
+/* Figures with a click label: clickable like a hotspot, with a vermilion halo on hover */
+#narrat .viewport-object.stage-figure--clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#narrat .viewport-object.stage-figure--clickable:hover {
+  filter: drop-shadow(0 6px 10px rgba(34, 28, 24, 0.45))
+    drop-shadow(0 0 6px var(--shu)) drop-shadow(0 0 2px var(--shu));
+}
+
+/* narrat makes screen objects focusable: no focus box around the figure after a click */
+#narrat .viewport-object.stage-figure:focus {
+  outline: none;
+}

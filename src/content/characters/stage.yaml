@@ -1,0 +1,16 @@
+# Figures shown standing on the scene with: show_character <character> <pose> [left|center|right]
+# Transparent PNG/WEBP. Paths are relative to imagesPath. They are scaled to fit the scene
+# and stand on its bottom edge. One block per character.
+# A short image (e.g. a bust cut at the chest) would hide behind the dialogue: give it
+# { image: ..., height: 0.75 } to set its height as a share of the scene height.
+imagesPath: img/characters/
+figures:
+  itakura:
+    # Full body
+    abanico: itakura/cuerpo/abanico.png
+    brazos_cruzados: itakura/cuerpo/brazos_cruzados.png
+    espalda: itakura/cuerpo/espalda.png
+    # Bust (closer)
+    principal: itakura/busto/principal.png
+    grande: itakura/busto/grande_2.png
+    senalando: { image: itakura/busto/senalando.png, height: 0.7 }

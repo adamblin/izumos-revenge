@@ -32,7 +32,7 @@ pnpm start       # abre el juego en el navegador con recarga automática
 ```
 
 - Los cambios en archivos `.narrat` se aplican al momento.
-- Los cambios en archivos `.yaml` **requieren recargar la página (F5)**.
+- Los cambios en archivos `.yaml` **recargan la página entera** solos: la partida vuelve al menú principal.
 - Antes de subir cambios, ejecuta `pnpm run type-check`. Si falla, no subas.
 
 ---
@@ -184,7 +184,57 @@ Tipografías de la interfaz: **Yuji Syuku** (títulos y botones) y **Shippori Mi
    characters: [characters, izumo, kenji],   // ← añadido a la lista
    ```
 
-### 5.2 Personajes especiales
+### 5.2 Mostrar a un personaje en la escena (cuerpo entero o busto)
+
+Los retratos de `talk` son la cara pequeña junto al diálogo. Para que un personaje aparezca **de pie en la escena**, declara sus figuras (PNG o WEBP con fondo transparente) en `src/content/characters/stage.yaml`:
+
+```yaml
+imagesPath: img/characters/
+figures:
+  itakura:
+    abanico: itakura/cuerpo/abanico.png          # cuerpo entero
+    principal: itakura/busto/principal.png       # busto
+    senalando: { image: itakura/busto/senalando.png, height: 0.7 }
+```
+
+Y úsalas en el script, **después** del `set_screen` de la habitación:
+
+```narrat
+  set_screen act2_samurai_room
+  show_character itakura abanico right      // aparece con un fundido (left, center o right)
+  talk itakura desden "Itakura. Remember the name."
+  show_character itakura principal center   // cambia de pose (o de sitio)
+  show_character itakura brazos_cruzados right act2_hotspot_itakura   // y al hacer clic en él...
+  hide_character itakura                    // se va de la habitación
+  hide_characters                           // se van todos los de esta habitación
+```
+
+**Cada personaje se queda en la habitación donde aparece** hasta que uses `hide_character`:
+
+- Si el jugador se va a otra escena, el personaje deja de verse. Cuando vuelve, sigue allí, en la misma pose y el mismo sitio. No hace falta volver a escribir `show_character` en la etiqueta de llegada.
+- Un personaje solo puede estar en una habitación a la vez: si lo muestras en otra, se muda.
+- Si añades una etiqueta al final (`... right act2_hotspot_itakura`), el jugador puede **hacer clic en él** como en un hotspot: se ilumina en bermellón al pasar el ratón y se ejecuta esa etiqueta. Igual que los hotspots, no responde mientras hay un diálogo en curso.
+
+```narrat
+act2_hotspot_itakura:
+  choice:
+    talk itakura receloso "Still here?"
+    "Who are you, really?":
+      talk itakura pensativo "Someone who remembers your family name."
+    "Nothing.":
+      talk itakura ojos_cerrados "Then don't waste my time."
+```
+
+Más detalles:
+
+- Cada figura se escala sola para caber en la escena y se apoya en el borde de abajo. La parte inferior queda detrás del cuadro de diálogo, como en una novela visual.
+- Si una imagen es baja (un busto cortado a la altura del pecho, por ejemplo) quedaría escondida tras el diálogo. Indica su altura con `height`, como parte de la altura de la escena (`0.7` = 70 %).
+- Los retratos pueden tener cualquier forma: se recortan solos al cuadro, centrados en la cara.
+- **Partidas guardadas:** Narrat guarda desde el último `jump` del guion. Al cargar, se repite esa etiqueta desde el principio y los clics en hotspots o personajes no cuentan como `jump`. Por eso, al terminar una escena larga, salta a una etiqueta nueva (`jump act2_free_roam`) en lugar de seguir en la misma. Así, al cargar no se repite toda la escena y los personajes siguen en su sitio.
+
+Itakura ya está montado así. Puedes verlo al empezar el Acto 2 (escena de prueba en `act2-day2/scripts/start.narrat`): al terminar la conversación se queda en su habitación, y desde el mapa puedes irte y volver.
+
+### 5.3 Personajes especiales
 
 - `game`: el **narrador**. Cualquier línea de texto suelta la dice él.
 - `player`: el jugador. Es quien "dice" las opciones elegidas en un menú de decisiones.
@@ -698,12 +748,14 @@ Abre la consola del navegador (**F12 → Console**) cuando algo no funcione. En 
 | `Wrong double indentation` / `Can't detect indentation level` | Sangría incorrecta | Usa siempre 2 espacios, sin tabuladores |
 | `Button X doesn't exist in the config` | `set_button` con un ID que no está en `buttons.yaml` | Revisa el ID |
 | `Map zone "X" doesn't exist` | `unlock_zone` u otro comando de mapa con un ID que no está en ningún `map.yaml` | Revisa el ID o el `gameConfig` del acto |
+| `Character "X" has no figure "Y"` | `show_character` con un personaje o pose que no está en `stage.yaml` | Revisa el nombre; el mensaje lista las poses válidas |
 | `Puzzle "X" doesn't exist` | `solve_puzzle` u otro comando de puzzles con un ID que no está en ningún `puzzles.yaml` | Revisa el ID o el `gameConfig` del acto |
 | `puzzles config: puzzle "X" ...` | A un puzzle le falta `title`, `prompt`, `answer` o `requires`; o la respuesta usa un símbolo que no está en `symbols`; o la recompensa apunta a una zona que no existe | Corrige el puzzle en `puzzles.yaml` |
 | `worldMap config: zone "X" needs ...` | A una zona le falta `name`, `action` o `position`, o está fuera del mapa | Completa la zona en `map.yaml` |
 | Imagen que no aparece (404 en consola) | Ruta mal escrita o con `public/` | Ruta relativa a `public/`, respeta mayúsculas |
 | El hotspot no está donde debería | El fondo no mide 1280 × 720 | Reescala el fondo o recalcula coordenadas |
-| Cambié un `.yaml` y no pasa nada | Los `.yaml` no se recargan en caliente | Pulsa F5 |
+| Cambié un `.yaml` y no pasa nada | La página debería recargarse sola; si `pnpm start` llevaba abierto desde antes de este cambio, no lo hará | Reinicia `pnpm start` y pulsa F5 |
+| Errores raros que no salen en una partida nueva (`label ... not found`, `zone ... doesn't exist`) | La página tiene a medias una versión antigua del contenido | Pulsa F5 y empieza una partida nueva |
 | Un acto no empieza | Falta el `jump actN_start` al final del acto anterior | Ver [sección 11](#11-actos-y-días) |
 | Un `.narrat` nuevo "no existe" | No está importado en el `index.ts` del acto | Impórtalo y añádelo a `scripts` |
 
@@ -748,6 +800,11 @@ src/
 │   │   ├── actCommands.ts           start_act, end_day, current_act?
 │   │   ├── DomActViews.ts           anochecer, cartel "Act II · Day 2" e indicador del día
 │   │   └── ActsPlugin.ts            adaptador; el número de actos está en plugins/index.ts
+│   ├── stage/                       personajes en escena (show_character)
+│   │   ├── Stage.ts                 dominio puro: qué personaje está en qué habitación, con qué pose y dónde
+│   │   ├── stageCommands.ts         show_character, hide_character, hide_characters y syncStage
+│   │   ├── StagePlugin.ts           adaptador: redibuja al cambiar de escena, clics, guardado
+│   │   └── NarratStageView.ts       los dibuja como sprites de narrat (escala, posición, fundido)
 │   ├── puzzles/                     puzzles (solve_puzzle)
 │   │   ├── Puzzle.ts                dominio puro: definiciones, respuestas, intentos y pistas
 │   │   ├── puzzleConfig.ts          valida la sección puzzles de los puzzles.yaml

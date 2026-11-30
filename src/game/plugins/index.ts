@@ -10,6 +10,8 @@ import { KonpiraPlugin } from "../konpira/KonpiraPlugin";
 import { VisitTracker } from "../visits/VisitTracker";
 import { VisitsPlugin } from "../visits/VisitsPlugin";
 import { parsePuzzleConfig } from "../puzzles/puzzleConfig";
+import { parseStageConfig } from "../stage/stageConfig";
+import { StagePlugin } from "../stage/StagePlugin";
 import { PuzzlesPlugin } from "../puzzles/PuzzlesPlugin";
 import { parseWorldMapConfig } from "../world-map/worldMapConfig";
 import { WorldMapPlugin } from "../world-map/WorldMapPlugin";
@@ -30,6 +32,7 @@ export function createPlugins(
     new VisitsPlugin(new VisitTracker()),
     new ActsPlugin(STORY_ACTS),
     new SingleLineDialogPlugin(),
+    new StagePlugin(parseStageConfig(gameConfig.stage)),
     new KonpiraPlugin(),
     worldMap,
     new PuzzlesPlugin(parsePuzzleConfig(gameConfig.puzzles), worldMap),
