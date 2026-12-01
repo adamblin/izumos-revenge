@@ -1,0 +1,27 @@
+# Enkū: the sculptor monk. Generated from the files in public/img/characters/enku/retratos.
+# talk enku <pose> "..."   (pose = file name without .png)
+characters:
+  enku:
+    name: Enkū
+    style:
+      color: "#9a6b1f"
+    sprites:
+      idle: enku/retratos/sereno.png
+      asustado: enku/retratos/asustado.png
+      asustado_2: enku/retratos/asustado_2.png
+      guino: enku/retratos/guino.png
+      hablando: enku/retratos/hablando.png
+      hablando_2: enku/retratos/hablando_2.png
+      hablando_3: enku/retratos/hablando_3.png
+      mano_barbilla: enku/retratos/mano_barbilla.png
+      mano_barbilla_2: enku/retratos/mano_barbilla_2.png
+      mano_barbilla_3: enku/retratos/mano_barbilla_3.png
+      mirando_arriba: enku/retratos/mirando_arriba.png
+      rezando: enku/retratos/rezando.png
+      rezando_2: enku/retratos/rezando_2.png
+      rezando_3: enku/retratos/rezando_3.png
+      riendo: enku/retratos/riendo.png
+      riendo_2: enku/retratos/riendo_2.png
+      sereno: enku/retratos/sereno.png
+      sereno_2: enku/retratos/sereno_2.png
+      sereno_3: enku/retratos/sereno_3.png

@@ -1,8 +1,27 @@
-# One file per character keeps the cast easy to review.
+# Izumo: Izumo no Okuni, protagonist. Generated from the files in public/img/characters/izumo/retratos.
+# talk izumo <pose> "..."   (pose = file name without .png)
 characters:
   izumo:
     name: Izumo
     style:
-      color: "#e05a5a"
+      color: "#b8382a"
     sprites:
-      idle: izumo/idle.svg
+      idle: izumo/retratos/neutral_v4.png
+      desconfiada_v4: izumo/retratos/desconfiada_v4.png
+      gritando_v2: izumo/retratos/gritando_v2.png
+      gritando_v3: izumo/retratos/gritando_v3.png
+      gritando_v4: izumo/retratos/gritando_v4.png
+      mano_barbilla_v2: izumo/retratos/mano_barbilla_v2.png
+      neutral_v2: izumo/retratos/neutral_v2.png
+      neutral_v3: izumo/retratos/neutral_v3.png
+      neutral_v4: izumo/retratos/neutral_v4.png
+      ojos_cerrados_v2: izumo/retratos/ojos_cerrados_v2.png
+      ojos_cerrados_v3: izumo/retratos/ojos_cerrados_v3.png
+      ojos_cerrados_v4: izumo/retratos/ojos_cerrados_v4.png
+      pensativa_v3: izumo/retratos/pensativa_v3.png
+      risa_guino_v2: izumo/retratos/risa_guino_v2.png
+      risa_guino_v3: izumo/retratos/risa_guino_v3.png
+      risa_guino_v4: izumo/retratos/risa_guino_v4.png
+      sorprendida_v2: izumo/retratos/sorprendida_v2.png
+      sorprendida_v3: izumo/retratos/sorprendida_v3.png
+      sorprendida_v4: izumo/retratos/sorprendida_v4.png

@@ -26,11 +26,20 @@ act2_start:
   talk itakura gritando "Guards!"
   // Itakura stays in this room from now on; clicking him runs act2_hotspot_itakura
   show_character itakura brazos_cruzados right act2_hotspot_itakura
+  show_character tadakatsu brazos_cruzados left act2_talk_tadakatsu
   // jump (not just carrying on) so saves made from here on start after the scene
   jump act2_free_roam
 
 act2_free_roam:
   "(Act 2 not written yet.)"
+  // PLACEHOLDER: one place per character (cast.narrat), to try the whole cast
+  unlock_zone act2_theatre
+  unlock_zone act2_tavern
+  unlock_zone act2_alley
+  unlock_zone act2_dungeon
+  unlock_zone act2_market
+  unlock_zone act2_shrine
+  unlock_zone act2_temple
   open_map
   // When the act is written, end it with: jump act3_start
 

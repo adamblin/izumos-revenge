@@ -1,7 +1,50 @@
 # Zones of the world map for this act (see docs/GUIA_CONTENIDO.md, "Mapa del mundo").
+# PLACEHOLDER: one place per character, to try the cast. Positions fit the placeholder map.
 zones:
   act2_samurai_room:
     name: Itakura's residence
-    description: A quiet room in a samurai house. Itakura waits there.
+    description: Daimyō Itakura and the samurai Tadakatsu.
     position: { left: 545, top: 150 }
     action: act2_travel_samurai_room
+  act2_theatre:
+    name: The theatre
+    description: Where the shogun watches the play.
+    lockedHint: Not yet.
+    position: { left: 200, top: 260 }
+    action: act2_travel_theatre
+  act2_tavern:
+    name: The tavern
+    description: Torakichi drinks here. Umekichi sings here.
+    lockedHint: Not yet.
+    position: { left: 330, top: 215 }
+    action: act2_travel_tavern
+  act2_alley:
+    name: Back alley
+    description: Behind the tavern, where Shōbei does business.
+    lockedHint: Not yet.
+    position: { left: 480, top: 590 }
+    action: act2_travel_alley
+  act2_dungeon:
+    name: Temple dungeons
+    description: Senhime is held here.
+    lockedHint: Not yet.
+    position: { left: 140, top: 600 }
+    action: act2_travel_dungeon
+  act2_market:
+    name: Main street
+    description: The market, where Yuri hides in plain sight.
+    lockedHint: Not yet.
+    position: { left: 960, top: 190 }
+    action: act2_travel_market
+  act2_shrine:
+    name: The shrine
+    description: Hirata listens to the dead here.
+    lockedHint: Not yet.
+    position: { left: 950, top: 590 }
+    action: act2_travel_shrine
+  act2_temple:
+    name: Wooden temple
+    description: Enkū carves his Buddhas here.
+    lockedHint: Not yet.
+    position: { left: 1150, top: 125 }
+    action: act2_travel_temple

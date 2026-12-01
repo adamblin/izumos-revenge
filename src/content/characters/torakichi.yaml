@@ -1,0 +1,27 @@
+# Torakichi: the drunkard. Generated from the files in public/img/characters/torakichi/retratos.
+# talk torakichi <pose> "..."   (pose = file name without .png)
+characters:
+  torakichi:
+    name: Torakichi
+    style:
+      color: "#8a5a2b"
+    sprites:
+      idle: torakichi/retratos/serio.png
+      cansado: torakichi/retratos/cansado.png
+      cansado_2: torakichi/retratos/cansado_2.png
+      cansado_3: torakichi/retratos/cansado_3.png
+      carcajada: torakichi/retratos/carcajada.png
+      carcajada_2: torakichi/retratos/carcajada_2.png
+      carcajada_3: torakichi/retratos/carcajada_3.png
+      desden: torakichi/retratos/desden.png
+      desden_2: torakichi/retratos/desden_2.png
+      dolorido: torakichi/retratos/dolorido.png
+      gritando: torakichi/retratos/gritando.png
+      gritando_2: torakichi/retratos/gritando_2.png
+      mano_barbilla: torakichi/retratos/mano_barbilla.png
+      mano_barbilla_2: torakichi/retratos/mano_barbilla_2.png
+      ojos_entornados: torakichi/retratos/ojos_entornados.png
+      serio: torakichi/retratos/serio.png
+      serio_2: torakichi/retratos/serio_2.png
+      serio_3: torakichi/retratos/serio_3.png
+      sonrisa_ladina: torakichi/retratos/sonrisa_ladina.png

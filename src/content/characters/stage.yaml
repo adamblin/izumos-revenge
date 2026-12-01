@@ -14,3 +14,154 @@ figures:
     principal: itakura/busto/principal.png
     grande: itakura/busto/grande_2.png
     senalando: { image: itakura/busto/senalando.png, height: 0.7 }
+  tokugawa:
+    abanico: Tokugawa/cuerpo/abanico.png
+    abanico_2: Tokugawa/cuerpo/abanico_2.png
+    abanico_3: Tokugawa/cuerpo/abanico_3.png
+    senalando: Tokugawa/cuerpo/senalando.png
+    busto_abanico: { image: Tokugawa/bustos/abanico.png, height: 0.75 }
+    busto_abanico_grande: { image: Tokugawa/bustos/abanico_grande.png, height: 0.75 }
+    busto_brazos_cruzados: { image: Tokugawa/bustos/brazos_cruzados.png, height: 0.75 }
+    busto_carcajada: { image: Tokugawa/bustos/carcajada.png, height: 0.75 }
+    busto_grande: { image: Tokugawa/bustos/grande.png, height: 0.75 }
+    busto_gritando: { image: Tokugawa/bustos/gritando.png, height: 0.75 }
+    busto_pensativo: { image: Tokugawa/bustos/pensativo.png, height: 0.75 }
+    busto_pensativo_2: { image: Tokugawa/bustos/pensativo_2.png, height: 0.75 }
+    busto_perfil: { image: Tokugawa/bustos/perfil.png, height: 0.75 }
+  senhime:
+    de_pie: senhime/cuerpo/de_pie.png
+    de_pie_2: senhime/cuerpo/de_pie_2.png
+    de_pie_3: senhime/cuerpo/de_pie_3.png
+    busto_altiva: { image: senhime/bustos/altiva.png, height: 0.75 }
+    busto_altiva_2: { image: senhime/bustos/altiva_2.png, height: 0.75 }
+    busto_altiva_3: { image: senhime/bustos/altiva_3.png, height: 0.75 }
+    busto_desden: { image: senhime/bustos/desden.png, height: 0.75 }
+    busto_desden_2: { image: senhime/bustos/desden_2.png, height: 0.75 }
+    busto_enfadada: { image: senhime/bustos/enfadada.png, height: 0.75 }
+    busto_hablando: { image: senhime/bustos/hablando.png, height: 0.75 }
+    busto_hablando_2: { image: senhime/bustos/hablando_2.png, height: 0.75 }
+    busto_hablando_3: { image: senhime/bustos/hablando_3.png, height: 0.75 }
+    busto_ojos_cerrados: { image: senhime/bustos/ojos_cerrados.png, height: 0.75 }
+    busto_pensativa: { image: senhime/bustos/pensativa.png, height: 0.75 }
+    busto_pensativa_2: { image: senhime/bustos/pensativa_2.png, height: 0.75 }
+    busto_pensativa_3: { image: senhime/bustos/pensativa_3.png, height: 0.75 }
+    busto_seria: { image: senhime/bustos/seria.png, height: 0.75 }
+    busto_sonrisa: { image: senhime/bustos/sonrisa.png, height: 0.75 }
+  tadakatsu:
+    brazos_cruzados: Tadakatsu/brazos_cruzados.png
+    busto_altivo: { image: Tadakatsu/bustos/altivo.png, height: 0.75 }
+    busto_altivo_2: { image: Tadakatsu/bustos/altivo_2.png, height: 0.75 }
+    busto_frontal: { image: Tadakatsu/bustos/frontal.png, height: 0.75 }
+    busto_hablando: { image: Tadakatsu/bustos/hablando.png, height: 0.75 }
+    busto_pensativo: { image: Tadakatsu/bustos/pensativo.png, height: 0.75 }
+    busto_pensativo_2: { image: Tadakatsu/bustos/pensativo_2.png, height: 0.75 }
+    busto_pensativo_3: { image: Tadakatsu/bustos/pensativo_3.png, height: 0.75 }
+    busto_perfil: { image: Tadakatsu/bustos/perfil.png, height: 0.75 }
+    busto_perfil_2: { image: Tadakatsu/bustos/perfil_2.png, height: 0.75 }
+    busto_perfil_sonrisa: { image: Tadakatsu/bustos/perfil_sonrisa.png, height: 0.75 }
+    busto_riendo: { image: Tadakatsu/bustos/riendo.png, height: 0.75 }
+    busto_riendo_2: { image: Tadakatsu/bustos/riendo_2.png, height: 0.75 }
+  sugimoto:
+    biblia: Sugimoto/cuerpo/biblia.png
+    bolsa: Sugimoto/cuerpo/bolsa.png
+    manos_juntas: Sugimoto/cuerpo/manos_juntas.png
+    busto_mano_frente: { image: Sugimoto/bustos/mano_frente.png, height: 0.75 }
+    busto_mirando_arriba: { image: Sugimoto/bustos/mirando_arriba.png, height: 0.75 }
+    busto_mirando_arriba_2: { image: Sugimoto/bustos/mirando_arriba_2.png, height: 0.75 }
+    busto_mirando_arriba_3: { image: Sugimoto/bustos/mirando_arriba_3.png, height: 0.75 }
+    busto_rezando: { image: Sugimoto/bustos/rezando.png, height: 0.75 }
+    busto_rezando_2: { image: Sugimoto/bustos/rezando_2.png, height: 0.75 }
+    busto_sonriendo: { image: Sugimoto/bustos/sonriendo.png, height: 0.75 }
+    busto_suplicando: { image: Sugimoto/bustos/suplicando.png, height: 0.75 }
+    busto_suplicando_2: { image: Sugimoto/bustos/suplicando_2.png, height: 0.75 }
+    busto_triste: { image: Sugimoto/bustos/triste.png, height: 0.75 }
+    busto_triste_2: { image: Sugimoto/bustos/triste_2.png, height: 0.75 }
+    busto_triste_3: { image: Sugimoto/bustos/triste_3.png, height: 0.75 }
+  torakichi:
+    mano_cadera: torakichi/cuerpo/mano_cadera.png
+    sake_hombro: torakichi/cuerpo/sake_hombro.png
+    sake_pecho: torakichi/cuerpo/sake_pecho.png
+    busto_dormido: { image: torakichi/bustos/dormido.png, height: 0.75 }
+    busto_mano_cabeza: { image: torakichi/bustos/mano_cabeza.png, height: 0.75 }
+    busto_ojos_entornados: { image: torakichi/bustos/ojos_entornados.png, height: 0.75 }
+    busto_ojos_entornados_2: { image: torakichi/bustos/ojos_entornados_2.png, height: 0.75 }
+    busto_pensativo: { image: torakichi/bustos/pensativo.png, height: 0.75 }
+    busto_perfil: { image: torakichi/bustos/perfil.png, height: 0.75 }
+    busto_riendo: { image: torakichi/bustos/riendo.png, height: 0.75 }
+    busto_riendo_2: { image: torakichi/bustos/riendo_2.png, height: 0.75 }
+    busto_riendo_3: { image: torakichi/bustos/riendo_3.png, height: 0.75 }
+    busto_sentado: { image: torakichi/bustos/sentado.png, height: 0.75 }
+    busto_sonrisa: { image: torakichi/bustos/sonrisa.png, height: 0.75 }
+    busto_sonrisa_2: { image: torakichi/bustos/sonrisa_2.png, height: 0.75 }
+    busto_sonrisa_3: { image: torakichi/bustos/sonrisa_3.png, height: 0.75 }
+  hamajima:
+    bolsa_hombro: Hamajima/cuerpo/bolsa_hombro.png
+    bolsa_mano: Hamajima/cuerpo/bolsa_mano.png
+    mano_pecho: Hamajima/cuerpo/mano_pecho.png
+    busto_asomandose: { image: Hamajima/bustos/asomandose.png, height: 0.75 }
+    busto_hablando: { image: Hamajima/bustos/hablando.png, height: 0.75 }
+    busto_mirando_arriba: { image: Hamajima/bustos/mirando_arriba.png, height: 0.75 }
+    busto_pensativo: { image: Hamajima/bustos/pensativo.png, height: 0.75 }
+    busto_pensativo_2: { image: Hamajima/bustos/pensativo_2.png, height: 0.75 }
+    busto_receloso: { image: Hamajima/bustos/receloso.png, height: 0.75 }
+    busto_riendo: { image: Hamajima/bustos/riendo.png, height: 0.75 }
+    busto_serio: { image: Hamajima/bustos/serio.png, height: 0.75 }
+    busto_sonrisa_ladina: { image: Hamajima/bustos/sonrisa_ladina.png, height: 0.75 }
+    busto_sonrisa_ladina_2: { image: Hamajima/bustos/sonrisa_ladina_2.png, height: 0.75 }
+    busto_sonrisa_ladina_3: { image: Hamajima/bustos/sonrisa_ladina_3.png, height: 0.75 }
+    busto_susurrando: { image: Hamajima/bustos/susurrando.png, height: 0.75 }
+  hirata:
+    libro: hirata/cuerpo/libro.png
+    rosario: hirata/cuerpo/rosario.png
+    busto_apoyado: { image: hirata/bustos/apoyado.png, height: 0.75 }
+    busto_hablando: { image: hirata/bustos/hablando.png, height: 0.75 }
+    busto_hablando_2: { image: hirata/bustos/hablando_2.png, height: 0.75 }
+    busto_mirando_arriba: { image: hirata/bustos/mirando_arriba.png, height: 0.75 }
+    busto_mirando_arriba_2: { image: hirata/bustos/mirando_arriba_2.png, height: 0.75 }
+    busto_ojos_cerrados: { image: hirata/bustos/ojos_cerrados.png, height: 0.75 }
+    busto_pensativo: { image: hirata/bustos/pensativo.png, height: 0.75 }
+    busto_pensativo_2: { image: hirata/bustos/pensativo_2.png, height: 0.75 }
+    busto_receloso: { image: hirata/bustos/receloso.png, height: 0.75 }
+    busto_serio: { image: hirata/bustos/serio.png, height: 0.75 }
+    busto_serio_2: { image: hirata/bustos/serio_2.png, height: 0.75 }
+    busto_sonrisa: { image: hirata/bustos/sonrisa.png, height: 0.75 }
+    busto_sonrisa_2: { image: hirata/bustos/sonrisa_2.png, height: 0.75 }
+    busto_sonrisa_3: { image: hirata/bustos/sonrisa_3.png, height: 0.75 }
+    busto_susurrando: { image: hirata/bustos/susurrando.png, height: 0.75 }
+  enku:
+    bolsa: enku/cuerpo/bolsa.png
+    estatua: enku/cuerpo/estatua.png
+    rosario: enku/cuerpo/rosario.png
+    busto_cincel: { image: enku/bustos/cincel.png, height: 0.75 }
+    busto_hablando: { image: enku/bustos/hablando.png, height: 0.75 }
+    busto_libro: { image: enku/bustos/libro.png, height: 0.75 }
+    busto_mirando_arriba: { image: enku/bustos/mirando_arriba.png, height: 0.75 }
+    busto_mirando_arriba_2: { image: enku/bustos/mirando_arriba_2.png, height: 0.75 }
+    busto_ofreciendo: { image: enku/bustos/ofreciendo.png, height: 0.75 }
+    busto_ojos_cerrados: { image: enku/bustos/ojos_cerrados.png, height: 0.75 }
+    busto_pensativo: { image: enku/bustos/pensativo.png, height: 0.75 }
+    busto_sonriendo: { image: enku/bustos/sonriendo.png, height: 0.75 }
+    busto_sonrisa: { image: enku/bustos/sonrisa.png, height: 0.75 }
+    busto_sonrisa_2: { image: enku/bustos/sonrisa_2.png, height: 0.75 }
+    busto_sonrisa_ojos_cerrados: { image: enku/bustos/sonrisa_ojos_cerrados.png, height: 0.75 }
+    busto_tallando: { image: enku/bustos/tallando.png, height: 0.75 }
+    busto_tallando_2: { image: enku/bustos/tallando_2.png, height: 0.75 }
+  umekichi:
+    sombrilla: Umekichi/cuerpo/sombrilla.png
+    sombrilla_2: Umekichi/cuerpo/sombrilla_2.png
+    sombrilla_3: Umekichi/cuerpo/sombrilla_3.png
+    busto_hablando: { image: Umekichi/bustos/hablando.png, height: 0.75 }
+    busto_hablando_2: { image: Umekichi/bustos/hablando_2.png, height: 0.75 }
+    busto_hablando_3: { image: Umekichi/bustos/hablando_3.png, height: 0.75 }
+    busto_mano_mejilla: { image: Umekichi/bustos/mano_mejilla.png, height: 0.75 }
+    busto_mirada_baja: { image: Umekichi/bustos/mirada_baja.png, height: 0.75 }
+    busto_mirando_arriba: { image: Umekichi/bustos/mirando_arriba.png, height: 0.75 }
+    busto_mirando_arriba_2: { image: Umekichi/bustos/mirando_arriba_2.png, height: 0.75 }
+    busto_mirando_arriba_3: { image: Umekichi/bustos/mirando_arriba_3.png, height: 0.75 }
+    busto_ojos_cerrados: { image: Umekichi/bustos/ojos_cerrados.png, height: 0.75 }
+    busto_ojos_cerrados_2: { image: Umekichi/bustos/ojos_cerrados_2.png, height: 0.75 }
+    busto_sombrilla: { image: Umekichi/bustos/sombrilla.png, height: 0.75 }
+    busto_sombrilla_2: { image: Umekichi/bustos/sombrilla_2.png, height: 0.75 }
+    busto_sonrisa: { image: Umekichi/bustos/sonrisa.png, height: 0.75 }
+    busto_sonrisa_2: { image: Umekichi/bustos/sonrisa_2.png, height: 0.75 }
+    busto_sonrisa_3: { image: Umekichi/bustos/sonrisa_3.png, height: 0.75 }

@@ -1,0 +1,112 @@
+// PLACEHOLDER: one place per character with a sample conversation, to try the whole cast.
+// Replace the lines with the real dialogue (they will come from the Excel).
+// Pattern of every place: the first visit places its characters (they stay in that room),
+// and clicking a character runs its act2_talk_* label.
+
+// ---------- The theatre: the shogun ----------
+act2_travel_theatre:
+  set_screen act2_theatre
+  if (! (visited? act2_theatre)):
+    show_character tokugawa abanico center act2_talk_tokugawa
+  mark_visited act2_theatre
+
+act2_talk_tokugawa:
+  talk tokugawa receloso "You again. The actress who dresses as a man."
+  talk izumo neutral_v4 "Tonight's play is in your honour, my lord."
+  talk tokugawa carcajada "Then it had better be flattering."
+  talk izumo risa_guino_v4 "Oh, it will be... memorable."
+
+// ---------- Itakura's residence: the samurai (Itakura is placed in start.narrat) ----------
+act2_talk_tadakatsu:
+  talk tadakatsu neutral "Honda Tadakatsu. My spear has served three lords."
+  choice:
+    talk tadakatsu sonrisa_ladina "And whom do you serve, actress?"
+    "The truth.":
+      talk tadakatsu carcajada "Ha! The truth pays badly."
+    "Nobody.":
+      talk tadakatsu ojos_cerrados "Then you are freer than any of us."
+
+// ---------- The tavern: Torakichi and Umekichi ----------
+act2_travel_tavern:
+  set_screen act2_tavern
+  if (! (visited? act2_tavern)):
+    show_character torakichi sake_hombro left act2_talk_torakichi
+    show_character umekichi sombrilla right act2_talk_umekichi
+  mark_visited act2_tavern
+
+act2_talk_torakichi:
+  talk torakichi ojos_entornados "Another cup... and I'll tell you a secret."
+  talk izumo desconfiada_v4 "What kind of secret?"
+  talk torakichi sonrisa_ladina "The kind the castle guards would kill for."
+  talk torakichi carcajada "But first... the sake!"
+
+act2_talk_umekichi:
+  talk umekichi sonrisa "Izumo! I knew you would come back."
+  talk umekichi preocupada "They say the shogun's men are looking for you."
+  talk izumo neutral_v4 "Let them look. I'll be on the stage, in plain sight."
+  talk umekichi pensativa "Then I'll make sure the musicians play loud."
+
+// ---------- Back alley: Shōbei the bandit ----------
+act2_travel_alley:
+  set_screen act2_alley
+  if (! (visited? act2_alley)):
+    show_character hamajima bolsa_hombro center act2_talk_hamajima
+  mark_visited act2_alley
+
+act2_talk_hamajima:
+  talk hamajima receloso "You're lost, or you're buying."
+  talk izumo neutral_v4 "Buying. A way into the castle."
+  talk hamajima carcajada "Everyone wants in. Nobody wants out alive."
+  talk hamajima serio "Bring me coin, and we'll talk."
+
+// ---------- Temple dungeons: Senhime ----------
+act2_travel_dungeon:
+  set_screen act2_dungeon
+  if (! (visited? act2_dungeon)):
+    show_character senhime de_pie center act2_talk_senhime
+  mark_visited act2_dungeon
+
+act2_talk_senhime:
+  talk senhime seria "If my brother sent you, you can leave."
+  talk izumo neutral_v4 "Your brother doesn't know I'm here."
+  talk senhime sorprendida "Then you are either very brave or very foolish."
+  talk senhime sonrisa "I like you already."
+
+// ---------- Main street: Yuri ----------
+act2_travel_market:
+  set_screen act2_market
+  if (! (visited? act2_market)):
+    show_character sugimoto manos_juntas center act2_talk_sugimoto
+  mark_visited act2_market
+
+act2_talk_sugimoto:
+  talk sugimoto preocupado "Please, keep your voice down."
+  talk sugimoto serio "In this street, a wrong word is a death sentence."
+  talk izumo ojos_cerrados_v4 "Your secret is safe with me."
+  talk sugimoto sonrisa_serena "Then may God protect you too."
+
+// ---------- The shrine: Hirata the spiritualist ----------
+act2_travel_shrine:
+  set_screen act2_shrine
+  if (! (visited? act2_shrine)):
+    show_character hirata libro center act2_talk_hirata
+  mark_visited act2_shrine
+
+act2_talk_hirata:
+  talk hirata ojos_cerrados "Shh. The dead are speaking."
+  talk hirata sorprendido "They speak... of you, actress."
+  talk izumo sorprendida_v4 "And what do they say?"
+  talk hirata serio "That tonight, a curtain will fall on more than a play."
+
+// ---------- Wooden temple: Enkū the sculptor ----------
+act2_travel_temple:
+  set_screen act2_temple
+  if (! (visited? act2_temple)):
+    show_character enku rosario center act2_talk_enku
+  mark_visited act2_temple
+
+act2_talk_enku:
+  talk enku sereno "Every block of wood hides a Buddha. I only remove the rest."
+  talk enku guino "People are the same, you know."
+  talk izumo pensativa_v3 "And what does the shogun hide?"
+  talk enku riendo "Ah. That one would need a very sharp chisel."

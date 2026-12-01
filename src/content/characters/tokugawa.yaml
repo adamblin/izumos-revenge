@@ -1,0 +1,25 @@
+# Iemitsu: Tokugawa Iemitsu, the shogun. Generated from the files in public/img/characters/Tokugawa/retratos.
+# talk tokugawa <pose> "..."   (pose = file name without .png)
+characters:
+  tokugawa:
+    name: Iemitsu
+    style:
+      color: "#23436c"
+    sprites:
+      idle: Tokugawa/retratos/receloso.png
+      carcajada: Tokugawa/retratos/carcajada.png
+      carcajada_2: Tokugawa/retratos/carcajada_2.png
+      carcajada_3: Tokugawa/retratos/carcajada_3.png
+      ceno: Tokugawa/retratos/ceno.png
+      ceno_2: Tokugawa/retratos/ceno_2.png
+      desden: Tokugawa/retratos/desden.png
+      furioso: Tokugawa/retratos/furioso.png
+      furioso_2: Tokugawa/retratos/furioso_2.png
+      gritando: Tokugawa/retratos/gritando.png
+      gritando_2: Tokugawa/retratos/gritando_2.png
+      grunendo: Tokugawa/retratos/grunendo.png
+      grunendo_2: Tokugawa/retratos/grunendo_2.png
+      grunendo_3: Tokugawa/retratos/grunendo_3.png
+      pensativo: Tokugawa/retratos/pensativo.png
+      receloso: Tokugawa/retratos/receloso.png
+      receloso_2: Tokugawa/retratos/receloso_2.png

@@ -1,0 +1,26 @@
+# Tadakatsu: Honda Tadakatsu, samurai. Generated from the files in public/img/characters/Tadakatsu/retratos.
+# talk tadakatsu <pose> "..."   (pose = file name without .png)
+characters:
+  tadakatsu:
+    name: Tadakatsu
+    style:
+      color: "#4d6b4a"
+    sprites:
+      idle: Tadakatsu/retratos/neutral.png
+      bebiendo_2: Tadakatsu/retratos/bebiendo_2.png
+      carcajada: Tadakatsu/retratos/carcajada.png
+      carcajada_2: Tadakatsu/retratos/carcajada_2.png
+      gritando: Tadakatsu/retratos/gritando.png
+      gritando_2: Tadakatsu/retratos/gritando_2.png
+      gritando_3: Tadakatsu/retratos/gritando_3.png
+      neutral: Tadakatsu/retratos/neutral.png
+      neutral_2: Tadakatsu/retratos/neutral_2.png
+      neutral_3: Tadakatsu/retratos/neutral_3.png
+      ojos_cerrados: Tadakatsu/retratos/ojos_cerrados.png
+      ojos_cerrados_2: Tadakatsu/retratos/ojos_cerrados_2.png
+      ojos_cerrados_3: Tadakatsu/retratos/ojos_cerrados_3.png
+      sonrisa_ladina: Tadakatsu/retratos/sonrisa_ladina.png
+      sonrisa_picara: Tadakatsu/retratos/sonrisa_picara.png
+      sorprendido: Tadakatsu/retratos/sorprendido.png
+      sorprendido_2: Tadakatsu/retratos/sorprendido_2.png
+      sorprendido_3: Tadakatsu/retratos/sorprendido_3.png

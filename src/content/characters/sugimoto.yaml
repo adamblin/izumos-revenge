@@ -1,0 +1,27 @@
+# Yuri: Sugimoto Yuri, hidden Christian. Generated from the files in public/img/characters/Sugimoto/retratos.
+# talk sugimoto <pose> "..."   (pose = file name without .png)
+characters:
+  sugimoto:
+    name: Yuri
+    style:
+      color: "#4f6f99"
+    sprites:
+      idle: Sugimoto/retratos/serio.png
+      asustado: Sugimoto/retratos/asustado.png
+      asustado_2: Sugimoto/retratos/asustado_2.png
+      asustado_3: Sugimoto/retratos/asustado_3.png
+      gritando: Sugimoto/retratos/gritando.png
+      gritando_2: Sugimoto/retratos/gritando_2.png
+      gritando_3: Sugimoto/retratos/gritando_3.png
+      llorando: Sugimoto/retratos/llorando.png
+      mirando_arriba: Sugimoto/retratos/mirando_arriba.png
+      mirando_arriba_2: Sugimoto/retratos/mirando_arriba_2.png
+      preocupado: Sugimoto/retratos/preocupado.png
+      rezando: Sugimoto/retratos/rezando.png
+      serio: Sugimoto/retratos/serio.png
+      serio_2: Sugimoto/retratos/serio_2.png
+      sonrisa_serena: Sugimoto/retratos/sonrisa_serena.png
+      sonrisa_serena_2: Sugimoto/retratos/sonrisa_serena_2.png
+      sonrisa_triste: Sugimoto/retratos/sonrisa_triste.png
+      sonrisa_triste_2: Sugimoto/retratos/sonrisa_triste_2.png
+      triste: Sugimoto/retratos/triste.png

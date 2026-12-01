@@ -1,5 +1,27 @@
 # A screen = one background + the hotspots (buttons) that can be clicked on it.
+# Backgrounds: Cristina's art (public/img/backgrounds/use/), resized to 1280x720.
 screens:
   act2_samurai_room:
     background: img/backgrounds/act2/samurai_room.webp
+    buttons: []
+  act2_theatre:
+    background: img/backgrounds/act2/theatre.webp
+    buttons: []
+  act2_tavern:
+    background: img/backgrounds/act2/tavern.webp
+    buttons: []
+  act2_alley:
+    background: img/backgrounds/act2/alley.webp
+    buttons: []
+  act2_dungeon:
+    background: img/backgrounds/act2/dungeon.webp
+    buttons: []
+  act2_market:
+    background: img/backgrounds/act2/market.webp
+    buttons: []
+  act2_shrine:
+    background: img/backgrounds/act2/shrine.webp
+    buttons: []
+  act2_temple:
+    background: img/backgrounds/act2/temple.webp
     buttons: []

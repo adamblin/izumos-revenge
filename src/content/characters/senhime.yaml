@@ -1,0 +1,27 @@
+# Senhime: the shogun's sister, prisoner. Generated from the files in public/img/characters/senhime/retratos.
+# talk senhime <pose> "..."   (pose = file name without .png)
+characters:
+  senhime:
+    name: Senhime
+    style:
+      color: "#8a3b6b"
+    sprites:
+      idle: senhime/retratos/seria.png
+      enfadada: senhime/retratos/enfadada.png
+      enfadada_2: senhime/retratos/enfadada_2.png
+      enfadada_3: senhime/retratos/enfadada_3.png
+      mano_barbilla: senhime/retratos/mano_barbilla.png
+      mano_barbilla_2: senhime/retratos/mano_barbilla_2.png
+      mano_barbilla_3: senhime/retratos/mano_barbilla_3.png
+      ojos_cerrados: senhime/retratos/ojos_cerrados.png
+      ojos_cerrados_2: senhime/retratos/ojos_cerrados_2.png
+      ojos_cerrados_3: senhime/retratos/ojos_cerrados_3.png
+      seria: senhime/retratos/seria.png
+      seria_2: senhime/retratos/seria_2.png
+      seria_3: senhime/retratos/seria_3.png
+      seria_4: senhime/retratos/seria_4.png
+      sonrisa: senhime/retratos/sonrisa.png
+      sonrisa_2: senhime/retratos/sonrisa_2.png
+      sorprendida: senhime/retratos/sorprendida.png
+      sorprendida_2: senhime/retratos/sorprendida_2.png
+      sorprendida_3: senhime/retratos/sorprendida_3.png

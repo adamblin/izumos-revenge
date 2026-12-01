@@ -1,0 +1,27 @@
+# Umekichi: geisha, Izumo's friend. Generated from the files in public/img/characters/Umekichi/retratos.
+# talk umekichi <pose> "..."   (pose = file name without .png)
+characters:
+  umekichi:
+    name: Umekichi
+    style:
+      color: "#b0476a"
+    sprites:
+      idle: Umekichi/retratos/seria.png
+      desden: Umekichi/retratos/desden.png
+      desden_2: Umekichi/retratos/desden_2.png
+      desden_3: Umekichi/retratos/desden_3.png
+      mano_mejilla: Umekichi/retratos/mano_mejilla.png
+      ojos_cerrados: Umekichi/retratos/ojos_cerrados.png
+      pensativa: Umekichi/retratos/pensativa.png
+      pensativa_2: Umekichi/retratos/pensativa_2.png
+      pensativa_3: Umekichi/retratos/pensativa_3.png
+      preocupada: Umekichi/retratos/preocupada.png
+      preocupada_2: Umekichi/retratos/preocupada_2.png
+      preocupada_3: Umekichi/retratos/preocupada_3.png
+      seria: Umekichi/retratos/seria.png
+      seria_2: Umekichi/retratos/seria_2.png
+      sonrisa: Umekichi/retratos/sonrisa.png
+      sonrisa_2: Umekichi/retratos/sonrisa_2.png
+      triste: Umekichi/retratos/triste.png
+      triste_2: Umekichi/retratos/triste_2.png
+      triste_3: Umekichi/retratos/triste_3.png

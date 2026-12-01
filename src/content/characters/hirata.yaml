@@ -1,0 +1,27 @@
+# Hirata: Hirata Atsutane, spiritualist. Generated from the files in public/img/characters/hirata/retratos.
+# talk hirata <pose> "..."   (pose = file name without .png)
+characters:
+  hirata:
+    name: Hirata
+    style:
+      color: "#5d4a7a"
+    sprites:
+      idle: hirata/retratos/serio.png
+      asustado: hirata/retratos/asustado.png
+      asustado_2: hirata/retratos/asustado_2.png
+      carcajada: hirata/retratos/carcajada.png
+      enfadado: hirata/retratos/enfadado.png
+      gritando: hirata/retratos/gritando.png
+      hablando: hirata/retratos/hablando.png
+      mano_barbilla: hirata/retratos/mano_barbilla.png
+      mano_barbilla_2: hirata/retratos/mano_barbilla_2.png
+      mano_barbilla_3: hirata/retratos/mano_barbilla_3.png
+      ojos_cerrados: hirata/retratos/ojos_cerrados.png
+      ojos_cerrados_2: hirata/retratos/ojos_cerrados_2.png
+      ojos_cerrados_3: hirata/retratos/ojos_cerrados_3.png
+      serio: hirata/retratos/serio.png
+      serio_2: hirata/retratos/serio_2.png
+      serio_3: hirata/retratos/serio_3.png
+      sonrisa: hirata/retratos/sonrisa.png
+      sonrisa_2: hirata/retratos/sonrisa_2.png
+      sorprendido: hirata/retratos/sorprendido.png

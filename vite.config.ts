@@ -12,9 +12,12 @@ import packageJson from "./package.json";
 function reloadOnContentYaml(): Plugin {
   return {
     name: "reload-on-content-yaml",
-    handleHotUpdate({ file, server }) {
+    handleHotUpdate({ file, server, modules }) {
       // Vite gives paths with forward slashes on every platform
       if (/\/src\/content\/.*\.ya?ml$/.test(file)) {
+        // Drop the cached transform first, or the reload could keep serving an old
+        // (or half-written, empty) version of the file
+        modules.forEach((mod) => server.moduleGraph.invalidateModule(mod));
         server.ws.send({ type: "full-reload" });
         return [];
       }

@@ -1,0 +1,27 @@
+# Shōbei: Hamajima Shōbei, bandit. Generated from the files in public/img/characters/Hamajima/retratos.
+# talk hamajima <pose> "..."   (pose = file name without .png)
+characters:
+  hamajima:
+    name: Shōbei
+    style:
+      color: "#5b4636"
+    sprites:
+      idle: Hamajima/retratos/serio.png
+      asustado: Hamajima/retratos/asustado.png
+      asustado_2: Hamajima/retratos/asustado_2.png
+      asustado_3: Hamajima/retratos/asustado_3.png
+      carcajada: Hamajima/retratos/carcajada.png
+      carcajada_2: Hamajima/retratos/carcajada_2.png
+      carcajada_3: Hamajima/retratos/carcajada_3.png
+      enfadado: Hamajima/retratos/enfadado.png
+      gritando: Hamajima/retratos/gritando.png
+      gritando_2: Hamajima/retratos/gritando_2.png
+      mano_barbilla: Hamajima/retratos/mano_barbilla.png
+      mano_barbilla_2: Hamajima/retratos/mano_barbilla_2.png
+      mano_barbilla_3: Hamajima/retratos/mano_barbilla_3.png
+      receloso: Hamajima/retratos/receloso.png
+      receloso_2: Hamajima/retratos/receloso_2.png
+      receloso_3: Hamajima/retratos/receloso_3.png
+      serio: Hamajima/retratos/serio.png
+      serio_2: Hamajima/retratos/serio_2.png
+      serio_3: Hamajima/retratos/serio_3.png
