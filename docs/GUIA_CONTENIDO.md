@@ -371,6 +371,45 @@ Izumo cuenta la historia en el teatro, y los recuerdos son la parte jugable. Par
 
 Hay un ejemplo en la escena de prueba del Acto 2 (`act2-day2/scripts/start.narrat`), cuando Itakura menciona la huida del día anterior.
 
+### 6.10 Diálogos desde el Excel
+
+Las conversaciones se escriben en `Izumos_Vengeance_Dialegs.xlsm` y el juego las genera con un comando:
+
+```bash
+npm run dialogs
+```
+
+Crea un archivo por acto, `acts/actN-dayN/scripts/dialogs.generated.narrat`. **No se editan a mano**: se cambia el Excel y se vuelve a ejecutar el comando. Antes de escribir nada lo comprueba todo; si algo está mal, no genera nada y lista cada problema con su hoja y su fila.
+
+**Columnas** (da igual el orden y si llevan acento o no):
+
+| Hoja | Columna | Qué poner |
+|---|---|---|
+| PERSONATGES | `Personatge_ID`, `Nom al joc` | El ID del Excel y el del juego (`OKUNI` → `izumo`, `DAIMYO` → `itakura`…). Mientras no exista la columna, se usa esa misma equivalencia. |
+| CONVERSES | `Conversa_ID`, `Nom`, `Acte` | `Acte` es obligatorio: 1, 2 o 3. |
+| | `Escena` (opcional) | ID de la escena donde ocurre; si se pone, la conversación empieza cambiando a ella. |
+| | `Start_ID` (opcional) | Primera frase; si está vacío, la primera fila de la conversación. |
+| DIALOGS | `Dialegs_ID`, `Conversa_ID`, `Personatge_ID`, `Text` | Cada frase con **el ID de su conversación**. Las filas sin texto ni personaje se ignoran. |
+| | `Expressió` | El retrato (nombre del archivo de `retratos`, sin `.png`). Vacío = cara normal. |
+| | `Tipus` | `diu` (vacío = diu), `pensa` (pensamiento, en cursiva azul) o `narrador` (sin personaje). |
+| | `Següent` | Vacío = la frase de abajo. Un ID (`D010`) = salta a esa frase. `FI` = termina. |
+| | `Accions` | Comandos del juego al llegar a esa frase, separados por `;`: `add_item act2_sake 1; unlock_zone act2_alley`. |
+| DECISIONS | `Choice_ID`, `Dialog_ID`, `Text`, `Next_ID` | La frase `Dialog_ID` se convierte en la pregunta. `Next_ID` vacío = sigue tras la pregunta; `FI` = termina. |
+| | `Condició` (opcional) | La opción solo aparece si se cumple: `has_item? act2_sake 1`, `$data.tora_confia`. |
+| | `Accions` (opcional) | Qué pasa al elegirla: `set data.tora_confia true`. |
+
+**Lanzar una conversación** desde el juego: su etiqueta es `act<acto>_<conversa>` en minúsculas.
+
+```narrat
+  show_character torakichi sake_hombro left act2_c001   // al hacer clic en Torakichi
+```
+
+o como `action` de un hotspot en `buttons.yaml`. Al terminar queda marcada: `if $data.act2_c001_done:`.
+
+- Las comillas `"` del texto se convierten en comillas tipográficas (“ ”) y los saltos de línea en espacios.
+- El texto no puede contener `//` (el juego lo lee como comentario).
+- Comprobar el conversor: `npm run test:dialogs`.
+
 ---
 
 ## 7. Escenas y hotspots (point & click)
@@ -818,6 +857,7 @@ src/
 │   │   ├── actCommands.ts           start_act, end_day, current_act?
 │   │   ├── DomActViews.ts           anochecer, cartel "Act II · Day 2" e indicador del día
 │   │   └── ActsPlugin.ts            adaptador; el número de actos está en plugins/index.ts
+│   (scripts/excel-to-narrat.mjs: genera los diálogos desde el Excel, ver 6.10)
 │   ├── flashback/                   transición de nubes de los recuerdos (start_flashback, end_flashback)
 │   ├── stage/                       personajes en escena (show_character)
 │   │   ├── Stage.ts                 dominio puro: qué personaje está en qué habitación, con qué pose y dónde

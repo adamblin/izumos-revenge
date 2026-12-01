@@ -1,0 +1,5 @@
+// GENERATED from the dialogue Excel: do not edit by hand.
+// Change the Excel and run: npm run dialogs
+
+act3_no_dialogs_yet:
+  wait 0

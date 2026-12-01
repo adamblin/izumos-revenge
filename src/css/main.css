@@ -1458,3 +1458,9 @@
   stroke: var(--sumi);
   stroke-width: 3;
 }
+
+/* Thoughts (think / "pensa" in the Excel): narrat's default is bright cyan */
+#narrat .think-command {
+  color: var(--bero-ai);
+  font-style: italic;
+}
