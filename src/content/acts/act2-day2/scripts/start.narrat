@@ -15,6 +15,11 @@ act2_start:
   show_character itakura abanico right
   talk itakura desden "Itakura. Remember the name."
   talk itakura pensativo "Yesterday you escaped a locked room. Impressive, for a guest."
+  // Flashback: the scene becomes a memory of day 1, then back to the present
+  start_flashback act1_room
+  "Yesterday. The lacquered stand, the drawer lock, the heavy door."
+  talk izumo idle "I still remember the sound of that lock."
+  end_flashback act2_samurai_room
   show_character itakura principal center
   talk itakura enfadado "But this house has many more locks than that one."
   show_character itakura senalando center

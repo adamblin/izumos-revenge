@@ -18,7 +18,7 @@ dialogPanel:
   showAfterScriptEnd: false # Setting this to true will make the dialog panel stay on even if the narrat script ends
 input:
   showPromptsOnGamepad: true
-  showPromptsOnKeyboard: true
+  showPromptsOnKeyboard: false # mouse game: shortcuts still work, their key icons just clutter the buttons
   showBottomLegend: true
 graphics:
   allowFullscreen: true

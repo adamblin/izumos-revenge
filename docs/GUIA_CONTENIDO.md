@@ -150,7 +150,7 @@ Paleta oficial (son las mismas variables que usa la interfaz, en [src/css/main.c
 | *Kincha* (ocre) | `#b8862b` | metal, madera clara, detalles |
 | *Matsuba* (verde pino) | `#4d6b4a` | vegetación |
 
-Tipografías de la interfaz: **Yuji Syuku** (títulos y botones) y **Shippori Mincho** (texto), ambas con licencia OFL en `public/fonts/`. Para cambiar el aspecto de todo el juego basta con modificar los colores del bloque *Palette* de `main.css`.
+Tipografías de la interfaz: **Zen Antique** (títulos, nombres y botones; inspirada en las imprentas de la era Meiji) y **Shippori Mincho** (texto), ambas con licencia OFL en `public/fonts/`. Para cambiar el aspecto de todo el juego basta con modificar los colores del bloque *Palette* de `main.css`.
 
 > El bermellón está reservado para lo **interactivo** (esquinas y sello de los hotspots, decisiones, nombres). Evita usarlo en zonas grandes del fondo para que el jugador no confunda decorado con objetos clicables.
 
@@ -352,6 +352,24 @@ act2_play_konpira:
 - **Textos:** reglas, botones y letra de la canción están en `src/game/konpira/konpiraTexts.ts`.
 - **Arte:** `public/img/minigames/konpira/` (`palm.svg`, `fist.svg`, `cup.svg`, `tray.svg`). Las manos deben tener la muñeca abajo y centrada, porque la manga se dibuja ahí. El rival usa las mismas imágenes giradas.
 - **Ritmo:** velocidad y errores del rival de cada dificultad se ajustan en `src/game/konpira/KonpiraDifficulty.ts`.
+
+### 6.9 Flashbacks (recuerdos)
+
+Izumo cuenta la historia en el teatro, y los recuerdos son la parte jugable. Para entrar en un recuerdo y salir de él hay una transición de **nubes al estilo ukiyo-e**: dos bancos de nubes de papel se cierran desde los lados, tapan la escena y se vuelven a abrir mostrando la siguiente.
+
+```narrat
+  talk okuni idle "Let me tell you what really happened that night."
+  start_flashback act1_room          // las nubes se cierran, la escena cambia detrás y se abren
+  "The room was dark. Someone had locked the door from outside."
+  // ...aquí va la parte jugable: hotspots, puzzles, mapa...
+  end_flashback theatre_stage        // las nubes otra vez, de vuelta al teatro
+  talk okuni idle "And that is the part nobody tells."
+```
+
+- La escena después de `start_flashback` y `end_flashback` es opcional. Si la pones, el cambio ocurre mientras las nubes tapan la pantalla y no se ve el corte.
+- Los personajes que están en una habitación (sección 5.2) desaparecen solos al irse a otra escena y vuelven al regresar.
+
+Hay un ejemplo en la escena de prueba del Acto 2 (`act2-day2/scripts/start.narrat`), cuando Itakura menciona la huida del día anterior.
 
 ---
 
@@ -800,6 +818,7 @@ src/
 │   │   ├── actCommands.ts           start_act, end_day, current_act?
 │   │   ├── DomActViews.ts           anochecer, cartel "Act II · Day 2" e indicador del día
 │   │   └── ActsPlugin.ts            adaptador; el número de actos está en plugins/index.ts
+│   ├── flashback/                   transición de nubes de los recuerdos (start_flashback, end_flashback)
 │   ├── stage/                       personajes en escena (show_character)
 │   │   ├── Stage.ts                 dominio puro: qué personaje está en qué habitación, con qué pose y dónde
 │   │   ├── stageCommands.ts         show_character, hide_character, hide_characters y syncStage

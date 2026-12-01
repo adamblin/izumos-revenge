@@ -9,6 +9,7 @@ import { ItemRevealQueue } from "../item-reveal/ItemRevealQueue";
 import { KonpiraPlugin } from "../konpira/KonpiraPlugin";
 import { VisitTracker } from "../visits/VisitTracker";
 import { VisitsPlugin } from "../visits/VisitsPlugin";
+import { FlashbackPlugin } from "../flashback/FlashbackPlugin";
 import { parsePuzzleConfig } from "../puzzles/puzzleConfig";
 import { parseStageConfig } from "../stage/stageConfig";
 import { StagePlugin } from "../stage/StagePlugin";
@@ -34,6 +35,7 @@ export function createPlugins(
     new SingleLineDialogPlugin(),
     new StagePlugin(parseStageConfig(gameConfig.stage)),
     new KonpiraPlugin(),
+    new FlashbackPlugin(),
     worldMap,
     new PuzzlesPlugin(parsePuzzleConfig(gameConfig.puzzles), worldMap),
     new ItemRevealPlugin(
